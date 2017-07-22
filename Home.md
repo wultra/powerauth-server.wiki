@@ -6,7 +6,7 @@ PowerAuth Server is a Java EE application (packaged as an executable WAR file) r
 
 ## Integration Tutorials
 
-- [[Introduction|Introduction]]
+- [[Introduction|Using-SOAP-Service-Client]]
 - [[Configuring SOAP Client (Spring WS)|Configuring-SOAP-Client-for-Spring]]
 - [[Configuring SOAP Client (Axis2)|Configuring-SOAP-Client-for-Axis2]]
 
