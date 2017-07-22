@@ -1,9 +1,9 @@
 PowerAuth Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth Server, the database must be JPA ready). You can download SQL scripts for databases that are currently used in production:
 
-- [MySQL Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql/mysql)
-- [Oracle Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql/oracle)
+- [MySQL Database Schema](/resources/sql/mysql)
+- [Oracle Database Schema](/resources/sql/oracle)
 
-You can also create the database structure manually quite easily - see the overall database schema in this [MySQL Workbench file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-docs/sql/mysql/mysql-workbench-model.mwb):
+You can also create the database structure manually quite easily - see the overall database schema in this [MySQL Workbench file](/resources/sql/mysql/mysql-workbench-model.mwb):
 
 [[/resources/images/arch_db_structure.png]]
 

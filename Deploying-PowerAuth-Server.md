@@ -4,7 +4,7 @@ This chapter explains how to deploy PowerAuth Server.
 
 You can download the latest `powerauth-java-server.war` at the releases page:
 
-- https://github.com/lime-company/lime-security-powerauth/releases
+- https://github.com/lime-company/powerauth-server/releases
 
 ## Adding Database Connector on Classpath
 
@@ -16,11 +16,11 @@ For example, when using MySQL with Tomcat, make sure to add `mysql-connector-jav
 
 In order for the PowerAuth Server to work, you need to have a correct schema in the database. To create the correct database schema, execute these SQL scripts for your database engine (MySQL is used by default):
 
-- [Default SQL Database Schema](https://github.com/lime-company/lime-security-powerauth/tree/master/powerauth-docs/sql)
+- [Default SQL Database Schema](/resources/sql)
 
 You can read more about PowerAuth Server database schema in following guide:
 
-- [Database Structure](https://github.com/lime-company/lime-security-powerauth/wiki/Database-Structure)
+- [[Database Structure|Database-Structure]]
 
 ## Connecting PowerAuth Server to Database
 
