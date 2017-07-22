@@ -84,9 +84,8 @@ public PowerAuthServiceClient powerAuthClient(Jaxb2Marshaller marshaller) {
     // ****
     // HERE ==> Add interceptors for the security
     // ****
-    client.setInterceptors(new ClientInterceptor[] {
-            securityInterceptor();
-    });
+    ClientInterceptor interceptor = securityInterceptor();
+    client.setInterceptors(new ClientInterceptor[] { interceptor });
     return client;
 }
 ```
