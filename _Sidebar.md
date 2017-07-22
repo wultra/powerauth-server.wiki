@@ -4,8 +4,9 @@
 
 **Integration Tutorials**
 
-- [[Configuring SOAP Client (Spring WS)|Configuring-SOAP-Client-for-Spring]]
-- [[Configuring SOAP Client (Axis2)|Configuring-SOAP-Client-for-Axis2]]
+- [[Introduction|Introduction]]
+- [[SOAP Client (Spring WS)|Configuring-SOAP-Client-for-Spring]]
+- [[SOAP Client (Axis2)|Configuring-SOAP-Client-for-Axis2]]
 
 **Reference Manual**
 
