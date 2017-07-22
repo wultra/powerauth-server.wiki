@@ -1,8 +1,8 @@
-## PowerAuth 2.0 Server
+## PowerAuth Server
 
 ### Deployment in Java Environment
 
-PowerAuth 2.0 Server primary installation method is running the WAR package in the Java VM environment. This chapter provides detailed system requirements.
+PowerAuth Server primary installation method is running the WAR package in the Java VM environment. This chapter provides detailed system requirements.
 
 Following Java version is required:
 
@@ -10,29 +10,29 @@ Following Java version is required:
 - Correctly installed Bouncy Castle provider, and
 - JCE Unlimited Strength Jurisdiction Policy Files 8
 
-It is suggested to deploy PowerAuth 2.0 in it's own instance of a Java Servlet Container. PowerAuth 2.0 Server is currently tested with following container technolgies:
+It is suggested to deploy PowerAuth in it's own instance of a Java Servlet Container. PowerAuth Server is currently tested with following container technolgies:
 
 - Apache Tomcat 8 or newer, or
 - JBoss Wildfly 9 or newer, or
 - IBM WebSphere 8.5.5.10 or newer
 
-PowerAuth 2.0 supports any JPA2 compatible database and it is tested with:
+PowerAuth supports any JPA2 compatible database and it is tested with:
 
 - Oracle Database 11g or 12c, or
 - MySQL 5.5 or newer, or
 - PostgreSQL 9.5.4 or newer
 
-When deploying the PowerAuth 2.0 Server, plese follow the specifics of your application server.
+When deploying the PowerAuth Server, plese follow the specifics of your application server.
 
-Of course, you can also run the PowerAuth 2.0 Server without the servler container (as an executable WAR file) - in this case, you need to make sure to place appropriate libraries on Java classpath.
+Of course, you can also run the PowerAuth Server without the servler container (as an executable WAR file) - in this case, you need to make sure to place appropriate libraries on Java classpath.
 
 Deployment is described in details in a separate documentation:
 
-- [[Deploying PowerAuth 2.0 Server|Deploying-PowerAuth-2.0-Server]]
+- [[Deploying PowerAuth Server|Deploying-PowerAuth-2.0-Server]]
 
 ### Deployment in Docker
 
-You can also deploy PowerAuth 2.0 Server in Docker. This is especially convenient for development.
+You can also deploy PowerAuth Server in Docker. This is especially convenient for development.
 
 You need following software versions:
 
@@ -42,4 +42,4 @@ You need following software versions:
 
 Deployment is described in a separate documentation:
 
-- [Docker Images for PowerAuth 2.0](https://github.com/lime-company/lime-security-powerauth-docker)
+- [Docker Images for PowerAuth](https://github.com/lime-company/lime-security-powerauth-docker)

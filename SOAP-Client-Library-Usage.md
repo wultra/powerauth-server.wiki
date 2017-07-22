@@ -4,7 +4,7 @@ This chapter explains how to use SOAP client.
 
 To generate a new activation data for a given user ID, call the `initActivation` method of the `PowerAuthServiceClient` instance.
 
-In response, you will obtain a new activation data. Your goal is to display `activationIdShort`, `activationOtp` and optionally `activationSignature` attributes in user interface so that a user can enter these information in his PowerAuth 2.0 Client application.
+In response, you will obtain a new activation data. Your goal is to display `activationIdShort`, `activationOtp` and optionally `activationSignature` attributes in user interface so that a user can enter these information in his PowerAuth Client application.
 
 Also, you will receive `activationId` in the response that you can use to query for activation status or to commit the activation. Finally, response contains the `userId` as a back-reference to your request data.
 
@@ -118,7 +118,7 @@ request.setActivationId(activationId)
 UnblockActivationResponse response = powerAuthServiceClient.unblockActivation(request);
 ```
 
-To remove an activation with given `activationId`, call the `removeActivation` method of the `PowerAuthServiceClient` instance. Note that unlike with the PowerAuth 2.0 Standard RESTful API (usually called by PowerAuth 2.0 Client), this call does not require PowerAuth 2.0 authorization signature. You can remove activation in any activation state.
+To remove an activation with given `activationId`, call the `removeActivation` method of the `PowerAuthServiceClient` instance. Note that unlike with the PowerAuth Standard RESTful API (usually called by PowerAuth Client), this call does not require PowerAuth authorization signature. You can remove activation in any activation state.
 
 ```java
 // Your actual activation identifier

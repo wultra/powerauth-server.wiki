@@ -1,4 +1,4 @@
-This is a reference documentation of the methods published by the PowerAuth 2.0 Server SOAP service. It reflects the SOAP service methods as they are defined in the [WSDL file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-java-client-spring/src/main/resources/soap/wsdl/service.wsdl).
+This is a reference documentation of the methods published by the PowerAuth Server SOAP service. It reflects the SOAP service methods as they are defined in the [WSDL file](https://github.com/lime-company/lime-security-powerauth/blob/master/powerauth-java-client-spring/src/main/resources/soap/wsdl/service.wsdl).
 
 Following methods are published using the service:
 
@@ -43,7 +43,7 @@ Following methods are published using the service:
 
 ## System status
 
-Methods used for getting the PowerAuth 2.0 Server system status.
+Methods used for getting the PowerAuth Server system status.
 
 ### Method 'getSystemStatus'
 
@@ -63,13 +63,13 @@ Get the server status information.
 |------|------|-------------|
 | `String` | `status` | A constant value "OK". |
 | `String` | `applicationName` | A name of the application, the default value is `powerauth`. The value may be overriden by setting`powerauth.service.applicationName` property.
-| `String` | `applicationDisplayName` | A human readable name of the application, default value is "PowerAuth 2.0 Server". The value may be overriden by setting `powerauth.service.applicationDisplayName` property. |
+| `String` | `applicationDisplayName` | A human readable name of the application, default value is "PowerAuth Server". The value may be overriden by setting `powerauth.service.applicationDisplayName` property. |
 | `String` | `applicationEnvironment` | An identifier of the environment, by default, the value is empty. The value may be overriden by setting `powerauth.service.applicationEnvironment` property. |
 | `DateTime` | `timestamp` | A current system timestamp. |
 
 ### Method 'getErrorCodeList'
 
-Get the list of all error codes that PowerAuth 2.0 Server can return.
+Get the list of all error codes that PowerAuth Server can return.
 
 #### Request
 
@@ -100,7 +100,7 @@ Methods related to the management of applications and application versions.
 
 ### Method 'getApplicationList'
 
-Get list of all applications that are present in this PowerAuth 2.0 Server instance.
+Get list of all applications that are present in this PowerAuth Server instance.
 
 #### Request
 
@@ -314,7 +314,7 @@ Create (initialize) a new application for given user and application. After call
 
 ### Method 'prepareActivation'
 
-Assure a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server and prepare the activation with given ID to be committed. Only activations in CREATED state can be prepared. After successfully calling this method, activation is in OTP_USED state.
+Assure a key exchange between PowerAuth Client and PowerAuth Server and prepare the activation with given ID to be committed. Only activations in CREATED state can be prepared. After successfully calling this method, activation is in OTP_USED state.
 
 #### Request
 
@@ -345,7 +345,7 @@ Assure a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server and 
 
 ### Method 'createActivation'
 
-Create an activation for given user and application, with provided maximum number of failed attempts and expiration timestamp, including a key exchange between PowerAuth 2.0 Client and PowerAuth 2.0 Server. Prepare the activation to be committed later. After successfully calling this method, activation is in OTP_USED state.
+Create an activation for given user and application, with provided maximum number of failed attempts and expiration timestamp, including a key exchange between PowerAuth Client and PowerAuth Server. Prepare the activation to be committed later. After successfully calling this method, activation is in OTP_USED state.
 
 #### Request
 
@@ -510,8 +510,8 @@ Verify signature correctness for given activation, application key, data and sig
 | `String` | `activationId` | An identifier of an activation |
 | `String` | `applicationKey` | An key (identifier) of an application, associated with given application version |
 | `String` | `data` | Base64 encoded data for the signature |
-| `String` | `signature` | PowerAuth 2.0 signature |
-| `String` | `signatureType` | PowerAuth 2.0 signature type |
+| `String` | `signature` | PowerAuth signature |
+| `String` | `signatureType` | PowerAuth signature type |
 
 #### Response
 
@@ -553,7 +553,7 @@ Methods related to secure vault.
 
 ### Method 'vaultUnlock'
 
-Get the encrypted vault unlock key upon successful authentication using PowerAuth 2.0 Signature.
+Get the encrypted vault unlock key upon successful authentication using PowerAuth Signature.
 
 #### Request
 
@@ -564,8 +564,8 @@ Get the encrypted vault unlock key upon successful authentication using PowerAut
 | `String` | `activationId` | An identifier of an activation |
 | `String` | `applicationKey` | An key (identifier) of an application, associated with given application version |
 | `String` | `data` | Base64 encoded data for the signature |
-| `String` | `signature` | PowerAuth 2.0 signature |
-| `String` | `signatureType` | PowerAuth 2.0 signature type |
+| `String` | `signature` | PowerAuth signature |
+| `String` | `signatureType` | PowerAuth signature type |
 
 #### Response
 
@@ -626,7 +626,7 @@ Get the signature audit log for given user, application and date range. In case 
 
 ## Integration management
 
-Methods used for managing integration credentials for PowerAuth 2.0 Server.
+Methods used for managing integration credentials for PowerAuth Server.
 
 ### Method 'createIntegration'
 
@@ -825,7 +825,7 @@ Establishes a context required for performing a personalized (activation specifi
 
 ## Used enums
 
-This chapter lists all enums used by PowerAuth 2.0 Server SOAP service.
+This chapter lists all enums used by PowerAuth Server SOAP service.
 
 - `ActivationStatus` - Represents the status of activation, one of following values:
     - CREATED

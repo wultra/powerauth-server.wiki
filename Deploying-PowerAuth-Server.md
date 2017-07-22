@@ -38,11 +38,11 @@ These parameters are of course only for the testing purposes, they are not suita
 
 ## PowerAuth Server Configuration
 
-_(optional)_ Optionally, you may set up following properties in order to configure your PowerAuth 2.0 Server instance:
+_(optional)_ Optionally, you may set up following properties in order to configure your PowerAuth Server instance:
 
 ```sh
 powerauth.service.applicationName=powerauth
-powerauth.service.applicationDisplayName=PowerAuth 2.0 Server
+powerauth.service.applicationDisplayName=PowerAuth Server
 powerauth.service.applicationEnvironment=
 ```
 
@@ -65,7 +65,7 @@ INSERT INTO `powerauth`.`pa_integration` (`id`, `name`, `client_token`, `client_
 
 Values of `ID`, `CLIENT_TOKEN` and `CLIENT_SECRET` must be in UUID Level 4 format (for example `60586743-89d0-4689-b0fb-f4c597294b67`), `NAME` can be any name of the integration (for example, a name of the associated application).
 
-_Note: For SOAP interface, PowerAuth 2.0 Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
+_Note: For SOAP interface, PowerAuth Server uses WS-Security, `UsernameToken` validation (plain text password). The RESTful interface is secured using Basic HTTP Authentication (pre-emptive)._
 
 ## Deploying PowerAuth Server WAR File
 
@@ -87,7 +87,7 @@ _Note: You can overwrite the port using `-Dserver.port=8090` parameter to avoid 
 
 ## Generating Your First Application
 
-In order to initialize the database with an application, call PowerAuth 2.0 Server RESTful service endpoint:
+In order to initialize the database with an application, call PowerAuth Server RESTful service endpoint:
 
 ```bash
 $ curl -s -H "Content-Type: application/json" -X POST -d '{ "requestObject": { "applicationName": "DEMO APPLICATION NAME" } }' http://localhost:8080/powerauth-java-server/rest/application/create | json_pp
