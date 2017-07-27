@@ -7,6 +7,7 @@
 - [[Introduction|Using-SOAP-Service-Client]]
 - [[SOAP Client (Spring WS)|Configuring-SOAP-Client-for-Spring]]
 - [[SOAP Client (Axis2)|Configuring-SOAP-Client-for-Axis2]]
+- [[Axis 1 Support (deprecated)|Axis-1-Support-(Deprecated)]]
 
 **Reference Manual**
 
