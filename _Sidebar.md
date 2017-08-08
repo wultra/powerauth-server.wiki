@@ -1,6 +1,7 @@
 **Deployment Tutorials**
 
-- [[PowerAuth Server|Deploying-PowerAuth-Server]]
+- [[Deploy PowerAuth Server|Deploying-PowerAuth-Server]]
+- [[System Requirements|System-Requirements]]
 
 **Integration Tutorials**
 

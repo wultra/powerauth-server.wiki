@@ -28,7 +28,7 @@ Of course, you can also run the PowerAuth Server without the servler container (
 
 Deployment is described in details in a separate documentation:
 
-- [[Deploying PowerAuth Server|Deploying-PowerAuth-2.0-Server]]
+- [[Deploying PowerAuth Server|Deploying-PowerAuth-Server]]
 
 ### Deployment in Docker
 
