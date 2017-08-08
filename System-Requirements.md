@@ -1,4 +1,7 @@
-## PowerAuth Server
+There are two ways to deploy PowerAuth Server:
+
+- Java container
+- Docker
 
 ### Deployment in Java Environment
 
@@ -25,6 +28,8 @@ PowerAuth supports any JPA2 compatible database and it is tested with:
 When deploying the PowerAuth Server, plese follow the specifics of your application server.
 
 Of course, you can also run the PowerAuth Server without the servler container (as an executable WAR file) - in this case, you need to make sure to place appropriate libraries on Java classpath.
+
+As per the system requirements, you don't need much more than your Java container of choice requests. We suggest the minimum available RAM size 2048MB.
 
 Deployment is described in details in a separate documentation:
 
