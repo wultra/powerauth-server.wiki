@@ -137,3 +137,20 @@ Columns:
 | application_id | BIGINT(20) | foreign key: pa\_application.id | Associated application ID. |
 | name | VARCHAR(255) | - | Callback name, anything that visually identifies the callback purpose. |
 | callback_url | TEXT | - | Callback URL value, any URL that can receive activation update callback. |
+
+### Token Store Table
+
+Table name: `pa_token`
+
+Purpose: Stores tokens used for token-based authentication.
+
+Columns:
+
+| Name | Type | Info | Note |
+|------|------|---------|------|
+| token_id | VARCHAR(37) | primary key | Unique identifier of the token. |
+| token_secret | VARCHAR(255) | - | Secret value used for computing the token digest. |
+| activation_id | VARCHAR(37) | foreign key: pa\_activation.activation_id | Reference to associated activation. |
+| signature_type | VARCHAR(255) | - | Type of the signature that was used to issue this token. |
+| timestamp_created | DATETIME | - | Timestamp of the record creation. |
+| timestamp_expires | DATETIME | - | Timestamp of the token expiration. |
