@@ -25,6 +25,12 @@ Following methods are published using the service:
 - Signature Verification
     - [verifySignature](#method-verifysignature)
     - [verifyECDSASignature](#method-verifyecdsasignature)
+- Offline Signatures
+    - [createOfflineSignaturePayload](#method-createofflinesignaturepayload)
+    - [verifyOfflineSignature](#method-verifyofflinesignature)
+- Token Based Authentication
+    - [createToken](#method-createtoken)
+    - [validateToken](#method-validatetoken)
 - Vault Unlocking
     - [vaultUnlock](#method-vaultunlock)
 - Signature Audit Log
@@ -110,7 +116,7 @@ Get list of all applications that are present in this PowerAuth Server instance.
 
 #### Response
 
-`GetApplicationListRequest`
+`GetApplicationListResponse`
 
 | Type | Name | Description |
 |------|------|-------------|
@@ -511,16 +517,18 @@ Verify signature correctness for given activation, application key, data and sig
 | `String` | `applicationKey` | An key (identifier) of an application, associated with given application version |
 | `String` | `data` | Base64 encoded data for the signature |
 | `String` | `signature` | PowerAuth signature |
-| `String` | `signatureType` | PowerAuth signature type |
+| `SignatureType` | `signatureType` | PowerAuth signature type |
 
 #### Response
 
-`VerifySignatureRequest`
+`VerifySignatureResponse`
 
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
 | `String` | `userId` | An identifier of a user |
+| `Long` | `applicationId` | An identifier of the application |
+| `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature. |
 | `ActivationStatus` | `activationStatus` | An activation status |
 | `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
 | `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
@@ -541,11 +549,116 @@ Verify asymmetric ECDSA signature correctness for given activation and data.
 
 #### Response
 
-`VerifyECDSASignatureRequest`
+`VerifyECDSASignatureResponse`
 
 | Type | Name | Description |
 |------|------|-------------|
 | `Boolean` | `signatureValid` | Indicates if the ECDSA signature was correctly validated or if it was invalid (incorrect) |
+
+### Method 'createOfflineSignaturePayload'
+
+Create a data payload used as a challenge for off-line signatures.
+
+#### Request
+
+`CreateOfflineSignaturePayloadRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | An identifier of an activation |
+| `String` | `data` | Base64 encoded data for the signature |
+| `String` | `message` | String message used for visual representation of the operation |
+
+#### Response
+
+`CreateOfflineSignaturePayloadResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `data` | Base64 encoded data for the signature (same data as in request) |
+| `String` | `message` | String message used for visual representation of the operation (same data as in request) |
+| `String` | `dataHash` | Data hash, presented as the actual challenge for signing. |
+| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64 |
+| `String` | `signature` | ECDSA signature of the payload using associated master private key |
+
+### Method 'verifyOfflineSignature'
+
+Verify off-line signature of provided data.
+
+#### Request
+
+`VerifyOfflineSignatureRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | An identifier of an activation |
+| `String` | `data` | Base64 encoded data for the signature, normalized data for signatures. |
+| `String` | `signature` | Actual signature value. |
+| `SignatureType` | `signatureType` | Type of the signature |
+
+#### Response
+
+`VerifyOfflineSignatureResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | An identifier of an activation |
+| `String` | `userId` | An identifier of a user |
+| `Long` | `applicationId` | An identifier of the application |
+| `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature. |
+| `ActivationStatus` | `activationStatus` | An activation status |
+| `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
+| `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
+
+### Method 'createToken'
+
+Create a new token for the simple token-based authentication.
+
+#### Request
+
+`CreateTokenRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | An identifier of an activation. |
+| `SignatureType` | `signatureType` | Type of the signature (factors) used for token creation. |
+| `String` | `ephemeralPublicKey` | Ephemeral public key used for request/response encryption. Base64 encoded bytes of the encoded public key. |
+
+#### Response
+
+`CreateTokenResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `mac` | Data MAC value, Base64 encoded. |
+| `String` | `encryptedData` | Encrypted data, Base64 encoded bytes. |
+
+### Method 'validateToken'
+
+Validate token digest used for the simple token-based authentication.
+
+#### Request
+
+`ValidateTokenRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `tokenId` | An identifier of the token. |
+| `String` | `tokenDigest` | Digest computed during the token based authentication. |
+| `String` | `nonce` | Cryptographic nonce. Random 16B, Base64 encoded. |
+| `Long` | `timestamp` | Token digest timestamp, Unix timestamp format. |
+
+#### Response
+
+`ValidateTokenResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Boolean` | `tokenValid` | Information about the validation result - if true, token digest was valid. |
+| `String`  | `activationId` | An identifier of an activation |
+| `String`  | `userId` | An identifier of a user |
+| `Long`    | `applicationId` | An identifier of the application |
+| `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature.  |
 
 ## Vault unlocking
 
@@ -565,7 +678,7 @@ Get the encrypted vault unlock key upon successful authentication using PowerAut
 | `String` | `applicationKey` | An key (identifier) of an application, associated with given application version |
 | `String` | `data` | Base64 encoded data for the signature |
 | `String` | `signature` | PowerAuth signature |
-| `String` | `signatureType` | PowerAuth signature type |
+| `SignatureType` | `signatureType` | PowerAuth signature type |
 
 #### Response
 
@@ -618,7 +731,7 @@ Get the signature audit log for given user, application and date range. In case 
 | `Long` | `activationCounter` | A counter value at the moment of a signature verification |
 | `ActivationStatus` | `activationStatus` | An activation status at the moment of a signature verification |
 | `String` | `dataBase64` | A base64 encoded data sent with the signature |
-| `String` | `signatureType` | Requested signature type |
+| `SignatureType` | `signatureType` | Requested signature type |
 | `String` | `signature` | Submitted value of a signature |
 | `String` | `note` | Extra info about the result of the signature verification |
 | `Boolean` | `valid` | Flag indicating if the provided signature was valid |
@@ -827,12 +940,20 @@ Establishes a context required for performing a personalized (activation specifi
 
 This chapter lists all enums used by PowerAuth Server SOAP service.
 
-- `ActivationStatus` - Represents the status of activation, one of following values:
+- `ActivationStatus` - Represents the status of activation, one of the following values:
     - CREATED
     - OTP_USED
     - ACTIVE
     - BLOCKED
     - REMOVED
+
+- `SignatureType` - Represents the type of the signature, one of the following values:
+    - POSSESSION
+    - KNOWLEDGE
+    - BIOMETRY
+    - POSSESSION_KNOWLEDGE
+    - POSSESSION_BIOMETRY
+    - POSSESSION_KNOWLEDGE_BIOMETRY
 
 ## Documentation template
 
