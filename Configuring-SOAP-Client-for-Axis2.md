@@ -20,8 +20,6 @@ To add a PowerAuth support in your application, add Maven dependency for PowerAu
 </dependency>
 ```
 
-To read about PowerAuth project Maven modules, visit [[Maven modules|Maven-modules]] documentation.
-
 ### Configure PowerAuth SOAP Service Client
 
 In order to connect to the correct PowerAuth Server, you need to add following producer class:
