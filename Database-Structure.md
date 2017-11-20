@@ -153,4 +153,3 @@ Columns:
 | activation_id | VARCHAR(37) | foreign key: pa\_activation.activation_id | Reference to associated activation. |
 | signature_type | VARCHAR(255) | - | Type of the signature that was used to issue this token. |
 | timestamp_created | DATETIME | - | Timestamp of the record creation. |
-| timestamp_expires | DATETIME | - | Timestamp of the token expiration. |

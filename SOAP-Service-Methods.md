@@ -31,6 +31,7 @@ Following methods are published using the service:
 - Token Based Authentication
     - [createToken](#method-createtoken)
     - [validateToken](#method-validatetoken)
+    - [removeToken](#method-removetoken)
 - Vault Unlocking
     - [vaultUnlock](#method-vaultunlock)
 - Signature Audit Log
@@ -659,6 +660,26 @@ Validate token digest used for the simple token-based authentication.
 | `String`  | `userId` | An identifier of a user |
 | `Long`    | `applicationId` | An identifier of the application |
 | `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature.  |
+
+### Method 'removeToken'
+
+Remove token with given ID.
+
+#### Request
+
+`RemoveTokenRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `tokenId` | An identifier of the token. |
+
+#### Response
+
+`RemoveTokenResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Boolean` | `removed` | True in case token was removed, false in case token with given ID was already not present. |
 
 ## Vault unlocking
 
