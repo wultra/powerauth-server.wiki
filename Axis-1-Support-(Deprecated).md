@@ -76,4 +76,4 @@ public PowerAuthPort getPowerAuthPort(Url url) throws PowerAuthException {
         // Service Exception
     }
 }
-```java
+```
