@@ -1,15 +1,32 @@
 In order to function correctly, PowerAuth 2.0 software requires Bouncy Castle to be available. While some servers, such as Wildfly, already come with own BC version, other servers, for example Tomcat, requires BC to be installed system-wide.
 
-Installation of Bouncy Castle is done in two steps:
+ You can do so by:
 
-* Add the Bouncy Castle provider jar to the $JAVA_HOME/jre/lib/ext directory
-* Create a Bouncy Castle provider entry in the $JAVA_HOME/jre/lib/security/java.security file
+1. Copying [`bcprov-jdk15on.jar`](https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on) to your `${JDK_HOME}/jre/lib/ext` folder.
+2. Adding a following record to your `${JDK_HOME}/jre/lib/security/java.security`:
 
-The entry to java.security will look something like the following:
+```sh
+security.provider.N=org.bouncycastle.jce.provider.BouncyCastleProvider
+```
 
-`security.provider.N=org.bouncycastle.jce.provider.BouncyCastleProvider`
+... where `N` should be replaced according to your file content. Usually, there are multiple `security.provider.X` records in the file, you should chose the next in order number as `N`, for example:
 
-Replace N with the order of precedence you would like to give Bouncy Castle in comparison to the other providers in the file. Recommended would be the last entry in the list - N being the highest number in the list.
+```sh
+#
+# List of providers and their preference orders (see above):
+#
+security.provider.1=sun.security.provider.Sun
+security.provider.2=sun.security.rsa.SunRsaSign
+security.provider.3=sun.security.ec.SunEC
+security.provider.4=com.sun.net.ssl.internal.ssl.Provider
+security.provider.5=com.sun.crypto.provider.SunJCE
+security.provider.6=sun.security.jgss.SunProvider
+security.provider.7=com.sun.security.sasl.Provider
+security.provider.8=org.jcp.xml.dsig.internal.dom.XMLDSigRI
+security.provider.9=sun.security.smartcardio.SunPCSC
+security.provider.10=apple.security.AppleProvider
+security.provider.11=org.bouncycastle.jce.provider.BouncyCastleProvider
+```
 
 _Warning: Configuring Bouncy Castle as the first provider (security.provider.1) may cause JVM errors._
 
