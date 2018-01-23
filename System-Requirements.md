@@ -114,6 +114,7 @@ Specifically, PowerAuth Server tables behave in a following way:
     - since the need for refreshing this master key pair is rare, there usually are at most single units of records in this table (one or two for each application from `pa_application`)
 - `pa_signature_audit`
     - this table may grow significantly based mainly on number performed operation and their associated data size
+    - operations in this table may be cleared by creation date based on banks requirements for audit data availability, for example: if bank requires to have audit history of 12 months, it may discard records that are older than 12 months
     - expected row length: `R2 = S * B`
     - `SIZE2 = U * O * S * R2 = U * O * (S + B)`
 - `pa_token`
