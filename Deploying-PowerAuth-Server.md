@@ -154,6 +154,8 @@ spring.datasource.jndi-name=java:/jdbc/powerauth
 
 PowerAuth Server uses Bouncy Castle as a Java cryptography provider - this library is bundled in the WAR package. As a result, you need to [install unlimited policy files in your JVM](http://www.bouncycastle.org/wiki/display/JA1/Provider+Installation) and follow the instructions provided by your server vendor on specifics related to working with the Bouncy Castle library.
 
+Please follow our tutorial [how to configure Bouncy Castle](https://github.com/lime-company/powerauth-server/wiki/Installing-Bouncy-Castle).
+
 #### Wildfly
 
 In order to make PowerAuth Server work on Wildfly, you need to enable the Bouncy Castle module on the server, by adding the `<global-modules>` element in the `standalone.xml` file:
