@@ -1,0 +1,81 @@
+# Instructions for migration from version 0.17.0 to 0.18.0
+
+## Database changes
+
+Following DB changes occurred between version 0.17.0 and 0.18.0:
+* Table `pa_activation` - added column `blocked_reason`
+* Table `pa_signature_audit` - added column `additional_info`
+* Added table `pa_activation_history`
+
+Migration scripts are available for Oracle and MySQL.
+
+DB migration script for Oracle:
+```sql
+--
+--  Added Column in Table PA_ACTIVATION
+--
+
+ALTER TABLE PA_ACTIVATION ADD COLUMN BLOCKED_REASON VARCHAR2(255) DEFAULT NULL;
+
+--
+--  Added Column in Table PA_SIGNATURE_AUDIT
+--
+
+ALTER TABLE PA_SIGNATURE_AUDIT ADD COLUMN ADDITIONAL_INFO VARCHAR2(255 CHAR) NOT NULL;
+
+--
+--  DDL for Table PA_ACTIVATION_HISTORY
+--
+
+CREATE TABLE "PA_ACTIVATION_HISTORY"
+(
+    "ID"                 NUMBER(19,0) NOT NULL PRIMARY KEY,
+    "ACTIVATION_ID"      VARCHAR2(37 CHAR) NOT NULL,
+    "ACTIVATION_STATUS"  NUMBER(10,0),
+    "TIMESTAMP_CREATED"  TIMESTAMP (6) NOT NULL
+);
+
+--
+--  Ref Constraints for Table PA_ACTIVATION_HISTORY
+--
+ALTER TABLE "PA_ACTIVATION_HISTORY" ADD CONSTRAINT "HISTORY_ACTIVATION_FK" FOREIGN KEY ("ACTIVATION_ID") REFERENCES "PA_ACTIVATION" ("ACTIVATION_ID") ENABLE;
+
+```
+
+DB migration script for MySQL:
+```sql
+--
+--  Added column blocked_reason in table pa_activation
+--
+
+ALTER TABLE `pa_activation` ADD COLUMN `blocked_reason` VARCHAR(255 CHAR) NOT NULL;
+
+--
+--  Added column additional_info in table pa_signature_audit
+--
+
+ALTER TABLE `pa_signature_audit` ADD COLUMN `additional_info` VARCHAR(255 CHAR) NOT NULL;
+
+--
+-- Create table for activation changes
+--
+
+CREATE TABLE `pa_activation_history` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `activation_id` varchar(37) NOT NULL,
+  `activation_status` int(11) NOT NULL,
+  `timestamp_created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `K_HISTORY_ACTIVATION_ID` (`activation_id`),
+  CONSTRAINT `FK_HISTORY_ACTIVATION_ID` FOREIGN KEY (`activation_id`) REFERENCES `pa_activation` (`activation_id`) ON DELETE CASCADE ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+## Configuration changes
+
+We added row level DB locking for activations when handling concurrent signature validation requests. The change requires configuration of DB lock timeout, which should be added to application.properties. In case you do not use application.properties and configure PowerAuth server by other means, please add this property to configuration.
+
+```properties
+# Database Lock Timeout Configuration
+javax.persistence.lock.timeout=10000
+```
