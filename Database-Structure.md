@@ -55,6 +55,7 @@ Columns:
 | activation_id_short | VARCHAR(255) | index | Short activation ID used during the activation process. Uses 2x5 characters in Base32 encoding separated by a "-" character, for example "MRVWC-43KNR". |
 | activation_otp  | VARCHAR(255) | - | Activation OTP used for public key encryption. Uses 2x5 characters in Base32 encoding separated by a "-" character, for example "ZWUYL-ENRVG". |
 | activation_status  | INT(11) | - | Activation status, can be one of following values:<br><br>1 - CREATED<br>2 - OTP_USED<br>3 - ACTIVE<br>4 - BLOCKED<br>5 - REMOVED |
+| blocked_reason | VARCHAR(255) | - | Reason why activation is blocked (used when activation_status = 4, BLOCKED). |
 | activation_name  | VARCHAR(255 | - | Name of the activation, typically a name of the client device, for example "John's iPhone 6" |
 | application_id  | BIGINT(20) | foreign key: pa\_application.id | Associated application ID. |
 | user_id  | VARCHAR(255) | index | Associated user ID. |
@@ -101,6 +102,7 @@ Columns:
 | activation_id | BIGINT(20) | foreign key: pa\_activation.activation\_id | Associated activation ID. |
 | activation_counter | BIGINT(20) | - | Activation counter at the moment of signature validation. |
 | activation_status | INT(11) | - | Activation status at the moment of signature validation. |
+| additional_info | VARCHAR(255) | - | Additional information related to the activation in JSON format. |
 | data_base64 | TEXT | - | Data passed as the base for the signature, encoded as Base64. |
 | signature_type | VARCHAR(255) | - | Requested type of the signature. |
 | signature | VARCHAR(255) | - | Provided value of the signature. |
@@ -152,4 +154,19 @@ Columns:
 | token_secret | VARCHAR(255) | - | Secret value used for computing the token digest. |
 | activation_id | VARCHAR(37) | foreign key: pa\_activation.activation_id | Reference to associated activation. |
 | signature_type | VARCHAR(255) | - | Type of the signature that was used to issue this token. |
+| timestamp_created | DATETIME | - | Timestamp of the record creation. |
+
+### Activation History Table
+
+Table name: `pa_activation_history`
+
+Purpose: Stores a log of activation changes.
+
+Columns:
+
+| Name | Type | Info | Note |
+|------|------|---------|------|
+| id | INT(37) | primary key | Unique record ID. |
+| activation_id | VARCHAR(37) | foreign key: pa\_activation.activation_id | Reference to associated activation. |
+| activation_status | INT(11) | - | Activation status, can be one of following values:<br><br>1 - CREATED<br>2 - OTP_USED<br>3 - ACTIVE<br>4 - BLOCKED<br>5 - REMOVED |
 | timestamp_created | DATETIME | - | Timestamp of the record creation. |
