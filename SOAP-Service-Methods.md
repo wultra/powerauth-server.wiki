@@ -283,6 +283,7 @@ Get the list of all activations for given user and application ID. If no applica
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 | `String` | `activationName` | An activation name |
 | `String` | `extras` | Any custom attributes |
 | `DateTime` | `timestampCreated` | A timestamp when the activation was created |
@@ -426,6 +427,7 @@ Get status information and all important details for activation with given ID.
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 | `String` | `activationName` | An activation name |
 | `String` | `userId` | An identifier of a user |
 | `String` | `extras` | Any custom attributes |
@@ -469,6 +471,7 @@ Block activation with given ID. Activations can be blocked in ACTIVE state only.
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 
 #### Response
 
@@ -478,6 +481,7 @@ Block activation with given ID. Activations can be blocked in ACTIVE state only.
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 
 ### Method 'unblockActivation'
 
@@ -531,6 +535,7 @@ Verify signature correctness for given activation, application key, data and sig
 | `Long` | `applicationId` | An identifier of the application |
 | `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature. |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 | `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
 | `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
 
@@ -608,6 +613,7 @@ Verify off-line signature of provided data.
 | `Long` | `applicationId` | An identifier of the application |
 | `SignatureType` | `signatureType` | Type of the signature that was used for the computation of the signature. |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 | `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
 | `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
 
@@ -700,6 +706,7 @@ Get the encrypted vault unlock key upon successful authentication using PowerAut
 | `String` | `data` | Base64 encoded data for the signature |
 | `String` | `signature` | PowerAuth signature |
 | `SignatureType` | `signatureType` | PowerAuth signature type |
+| `String` | `vaultUnlockReason` | Reason why vault is unlocked (default: NOT_SPECIFIED) |
 
 #### Response
 
@@ -710,6 +717,7 @@ Get the encrypted vault unlock key upon successful authentication using PowerAut
 | `String` | `activationId` | An identifier of an activation |
 | `String` | `userId` | An identifier of a user |
 | `ActivationStatus` | `activationStatus` | An activation status |
+| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
 | `Integer` | `remainingAttempts` | How many attempts are left for authentication using this activation |
 | `Boolean` | `signatureValid` | Indicates if the signature was correctly validated or if it was invalid (incorrect) |
 | `String` | `encryptedVaultEncryptionKey` | Encrypted key for vault unlocking |
@@ -751,6 +759,7 @@ Get the signature audit log for given user, application and date range. In case 
 | `String` | `activationId` | An identifier of an activation |
 | `Long` | `activationCounter` | A counter value at the moment of a signature verification |
 | `ActivationStatus` | `activationStatus` | An activation status at the moment of a signature verification |
+| `KeyValueMap` | `additionalInfo` | Key-value map with additional information |
 | `String` | `dataBase64` | A base64 encoded data sent with the signature |
 | `SignatureType` | `signatureType` | Requested signature type |
 | `String` | `signature` | Submitted value of a signature |
@@ -975,6 +984,15 @@ This chapter lists all enums used by PowerAuth Server SOAP service.
     - POSSESSION_KNOWLEDGE
     - POSSESSION_BIOMETRY
     - POSSESSION_KNOWLEDGE_BIOMETRY
+
+## Used complex types
+
+This chapter lists complex types used by PowerAuth Server SOAP service.
+
+- `KeyValueMap` - Represents a map for storing key-value entries:
+    - entry - list of entries (0..n)
+        - key - String-based key
+        - value - String-based value
 
 ## Documentation template
 
