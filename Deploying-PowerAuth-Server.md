@@ -168,3 +168,5 @@ In order to make PowerAuth Server work on Wildfly, you need to enable the Bouncy
     </global-modules>
 </subsystem>
 ```
+
+Note that when Wildfly's Bouncy Castle module is used, Bouncy Castle should not be present in the `lib/ext` folder of the Java runtime, otherwise the following error can occur: "key spec not recognised" due to clash of Bouncy Castle libraries.
