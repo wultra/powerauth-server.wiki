@@ -939,6 +939,8 @@ Establishes a context required for performing a non-personalized (application sp
 
 `GetNonPersonalizedEncryptionKeyResponse`
 
+| Type | Name | Description |
+|------|------|-------------|
 | `String` | `applicationKey` | Application version identification  |
 | `Long` | `applicationId` | Application ID associated with provided version  |
 | `String` | `encryptionKeyIndex` | Session index used to generate session based key. |
@@ -962,6 +964,8 @@ Establishes a context required for performing a personalized (activation specifi
 
 `GetPersonalizedEncryptionKeyResponse`
 
+| Type | Name | Description |
+|------|------|-------------|
 | `String` | `activationId` | Activation ID  |
 | `String` | `encryptionKeyIndex` | Session index used to generate session based key. |
 | `String` | `encryptionKey` | Derived key used as a base for ad-hoc key derivation. |
