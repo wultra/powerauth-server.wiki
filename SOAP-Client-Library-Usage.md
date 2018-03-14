@@ -93,13 +93,15 @@ To block an activation with given `activationId`, call the `blockActivation` met
 ```java
 // Your actual activation identifier
 String activationId = "509d4c95-ef0d-4338-ab3a-64e730921fd1";
+String blockedReason = "NOT_SPECIFIED";
 
 // Short way to block the activation
-BlockActivationResponse response = powerAuthServiceClient.blockActivation(activationId);
+BlockActivationResponse response = powerAuthServiceClient.blockActivation(activationId, blockedReason);
 
 // ... or using the original SOAP request-response notion ...
 BlockActivationRequest request = new BlockActivationRequest();
-request.setActivationId(activationId)
+request.setActivationId(activationId);
+request.setBlockedReason(blockedReason);
 BlockActivationResponse response = powerAuthServiceClient.blockActivation(request);
 ```
 
