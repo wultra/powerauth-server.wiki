@@ -12,13 +12,13 @@ Migration scripts are available for Oracle and MySQL.
 DB migration script for Oracle:
 ```sql
 --
---  Added Column in Table PA_ACTIVATION
+--  Added Column BLOCKED_REASON in Table PA_ACTIVATION
 --
 
 ALTER TABLE PA_ACTIVATION ADD COLUMN BLOCKED_REASON VARCHAR2(255) DEFAULT NULL;
 
 --
---  Added Column in Table PA_SIGNATURE_AUDIT
+--  Added Column ADDITIONAL_INFO in Table PA_SIGNATURE_AUDIT
 --
 
 ALTER TABLE PA_SIGNATURE_AUDIT ADD COLUMN ADDITIONAL_INFO VARCHAR2(255 CHAR) NOT NULL;
