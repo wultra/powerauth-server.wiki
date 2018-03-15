@@ -36,6 +36,8 @@ Following methods are published using the service:
     - [vaultUnlock](#method-vaultunlock)
 - Signature Audit Log
     - [getSignatureAuditLog](#method-getsignatureauditlog)
+- Activation History
+    - [getActivationHistory](#method-getactivationhistory)
 - Integration Management
     - [createIntegration](#method-createintegration)
     - [getIntegrationList](#method-getintegrationlist)
@@ -765,6 +767,41 @@ Get the signature audit log for given user, application and date range. In case 
 | `String` | `signature` | Submitted value of a signature |
 | `String` | `note` | Extra info about the result of the signature verification |
 | `Boolean` | `valid` | Flag indicating if the provided signature was valid |
+| `DateTime` | `timestampCreated` | Timestamp when the record was created |
+
+## Activation history
+
+Get activation status change log.
+
+### Method 'getActivationHistory'
+
+Get the status change log for given activation and date range.
+
+#### Request
+
+`ActivationHistoryRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `activationId` | Activation ID |
+| `DateTime` | `timestampFrom` | Timestamp from which to fetch the changes |
+| `DateTime` | `timestampTo` | Timestamp to which to fetch the changes |
+
+#### Response
+
+`ActivationHistoryResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Item[]` | `items` | Collection of activation change logs |
+
+`ActivationHistoryResponse.Item`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `Long` | `id` | Change ID |
+| `String` | `activationId` | An identifier of an activation |
+| `ActivationStatus` | `activationStatus` | An activation status at the moment of a signature verification |
 | `DateTime` | `timestampCreated` | Timestamp when the record was created |
 
 ## Integration management
