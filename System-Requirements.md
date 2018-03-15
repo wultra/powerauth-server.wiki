@@ -71,6 +71,8 @@ To compute more exact values, you need to account for following input parameters
 - O - Expected number of operations per user per month.
 - S - Average size of operation related data.
 - X - Expected number of extensions (Apple Watch, widgets, ...) per activation.
+- C - Expected number of activation changes (activation initialization, blocking, unblocking, 
+...).
 
 We will be also using value `B` as a "Base unit size for row size" equal to 1kB.
 
@@ -92,6 +94,10 @@ Specifically, PowerAuth Server tables behave in a following way:
     - this table may grow significantly based mainly on number of users
     - expected row length: `R1 = 1 * B`
     - `SIZE1 = I * D * A * R1 = I * D * A * B`
+- `pa_activation_history`
+    - this table may grow significantly based mainly on number of users
+    - expected row length: `R1 = 1 * B`
+    - `SIZE1 = I * D * A * R1 * C = I * D * A * B * C`
 - `pa_application`
     - this table is small size and can be neglected in size estimates
     - it contains record for every application you have
