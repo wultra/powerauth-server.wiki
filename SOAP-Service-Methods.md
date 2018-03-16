@@ -708,7 +708,7 @@ Get the encrypted vault unlock key upon successful authentication using PowerAut
 | `String` | `data` | Base64 encoded data for the signature |
 | `String` | `signature` | PowerAuth signature |
 | `SignatureType` | `signatureType` | PowerAuth signature type |
-| `String` | `vaultUnlockReason` | Reason why vault is unlocked (default: NOT_SPECIFIED) |
+| `String` | `reason` | Reason why vault is being unlocked (default: NOT_SPECIFIED) |
 
 #### Response
 
