@@ -473,7 +473,7 @@ Block activation with given ID. Activations can be blocked in ACTIVE state only.
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
-| `String` | `blockedReason` | Reason why activation was blocked (default: NOT_SPECIFIED) |
+| `String` | `reason` | Reason why activation is being blocked (default: NOT_SPECIFIED) |
 
 #### Response
 
