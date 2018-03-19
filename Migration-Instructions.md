@@ -54,13 +54,13 @@ DB migration script for MySQL:
 --  Added column blocked_reason in table pa_activation
 --
 
-ALTER TABLE `pa_activation` ADD COLUMN `blocked_reason` VARCHAR(255 CHAR) NOT NULL;
+ALTER TABLE `pa_activation` ADD COLUMN `blocked_reason` VARCHAR(255) NOT NULL;
 
 --
 --  Added column additional_info in table pa_signature_audit
 --
 
-ALTER TABLE `pa_signature_audit` ADD COLUMN `additional_info` VARCHAR(255 CHAR) NOT NULL;
+ALTER TABLE `pa_signature_audit` ADD COLUMN `additional_info` VARCHAR(255) NOT NULL;
 
 --
 -- Create table for activation changes
