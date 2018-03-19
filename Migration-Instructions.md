@@ -79,9 +79,11 @@ CREATE TABLE `pa_activation_history` (
 
 ## Configuration changes
 
-We added row level DB locking for activations when handling concurrent signature validation requests. The change requires configuration of DB lock timeout, which should be added to application.properties. In case you do not use application.properties and configure PowerAuth server by other means, please add this property to configuration.
+We added row level DB locking for activations when handling concurrent signature validation requests. The change requires configuration of DB lock timeout, we added a property for this to `application.properties`:
 
 ```properties
 # Database Lock Timeout Configuration
 javax.persistence.lock.timeout=10000
 ```
+
+In case you do not use our `application.properties` and configure PowerAuth server by other means, please make sure to add this property to configuration as well.
