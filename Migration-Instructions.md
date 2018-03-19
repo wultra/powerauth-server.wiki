@@ -21,7 +21,7 @@ ALTER TABLE PA_ACTIVATION ADD COLUMN BLOCKED_REASON VARCHAR2(255) DEFAULT NULL;
 --  Added Column ADDITIONAL_INFO in Table PA_SIGNATURE_AUDIT
 --
 
-ALTER TABLE PA_SIGNATURE_AUDIT ADD COLUMN ADDITIONAL_INFO VARCHAR2(255 CHAR) NOT NULL;
+ALTER TABLE PA_SIGNATURE_AUDIT ADD COLUMN ADDITIONAL_INFO VARCHAR2(255 CHAR) DEFAULT NULL;
 
 --
 --  DDL for Table PA_ACTIVATION_HISTORY
@@ -54,13 +54,13 @@ DB migration script for MySQL:
 --  Added column blocked_reason in table pa_activation
 --
 
-ALTER TABLE `pa_activation` ADD COLUMN `blocked_reason` VARCHAR(255) NOT NULL;
+ALTER TABLE `pa_activation` ADD COLUMN `blocked_reason` VARCHAR(255);
 
 --
 --  Added column additional_info in table pa_signature_audit
 --
 
-ALTER TABLE `pa_signature_audit` ADD COLUMN `additional_info` VARCHAR(255) NOT NULL;
+ALTER TABLE `pa_signature_audit` ADD COLUMN `additional_info` VARCHAR(255);
 
 --
 -- Create table for activation changes
