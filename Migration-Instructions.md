@@ -86,7 +86,7 @@ We added row level DB locking for activations when handling concurrent signature
 javax.persistence.lock.timeout=10000
 ```
 
-Unfortunately on Oracle the locking of records produces follow-on-locking. warnings. These warnings can be safely ignored. To disable follow-on-locking warnings, set the following property:
+Locking of database records on Oracle unfortunately produces "follow-on-locking" warnings. These warnings can be safely ignored. To disable follow-on-locking warnings, set the following property:
 
 ```properties
 # Disabled follow-on-locking warnings
