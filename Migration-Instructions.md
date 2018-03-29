@@ -86,4 +86,15 @@ We added row level DB locking for activations when handling concurrent signature
 javax.persistence.lock.timeout=10000
 ```
 
+Unfortunately on Oracle the locking of records produces follow-on-locking. warnings. These warnings can be safely ignored. To disable follow-on-locking warnings, set the following property:
+
+```properties
+# Disabled follow-on-locking warnings
+logging.level.org.hibernate.loader.Loader=ERROR
+```
+
+The issues is discussed here:
+https://stackoverflow.com/questions/40115158/how-to-make-hibernate-lock-annotation-work-for-oracle-db
+The issue is resolved in Hibernate 5.2.1, so this workaround will not be needed in the future once we migrate to newer version of Hibernate.
+
 In case you do not use our `application.properties` and configure PowerAuth server by other means, please make sure to add this property to configuration as well.
