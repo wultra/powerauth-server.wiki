@@ -1,3 +1,8 @@
+---
+layout: page
+title: Database Structure
+---
+
 PowerAuth Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth Server, the database must be JPA ready). You can download SQL scripts for databases that are currently used in production:
 
 - [MySQL Database Schema](https://github.com/lime-company/powerauth-server/tree/master/docs/sql/mysql)

@@ -1,3 +1,8 @@
+---
+layout: page
+title: Deploying PowerAuth Server
+---
+
 This chapter explains how to deploy PowerAuth Server.
 
 ## Downloading PowerAuth Server WAR

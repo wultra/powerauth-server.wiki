@@ -1,3 +1,8 @@
+---
+layout: page
+title: System Requirements
+---
+
 There are two ways to deploy PowerAuth Server:
 
 - Java container
@@ -71,7 +76,7 @@ To compute more exact values, you need to account for following input parameters
 - O - Expected number of operations per user per month.
 - S - Average size of operation related data.
 - X - Expected number of extensions (Apple Watch, widgets, ...) per activation.
-- C - Expected number of activation changes (activation initialization, blocking, unblocking, 
+- C - Expected number of activation changes (activation initialization, blocking, unblocking,
 ...).
 
 We will be also using value `B` as a "Base unit size for row size" equal to 1kB.

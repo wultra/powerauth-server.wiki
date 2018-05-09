@@ -1,3 +1,8 @@
+---
+layout: page
+title: Installing Bouncy Castle
+---
+
 In order to function correctly, PowerAuth 2.0 software requires Bouncy Castle to be available. While some servers, such as Wildfly, already come with own BC version, other servers, for example Tomcat, requires BC to be installed system-wide.
 
  You can do so by:

@@ -1,3 +1,8 @@
+---
+layout: page
+title: SOAP Client Library Usage
+---
+
 This chapter explains how to use SOAP client.
 
 ## Obtaining the New Activation Data
