@@ -50,7 +50,7 @@ You need following software versions:
 
 Deployment is described in a separate documentation:
 
-- [Docker Images for PowerAuth](https://github.com/lime-company/lime-security-powerauth-docker)
+- [Docker Images for PowerAuth](https://github.com/lime-company/powerauth-docker)
 
 ### HW Requirements
 
