@@ -10,7 +10,7 @@ PowerAuth Server uses a very simple database structure that can be recreated in 
 
 You can also create the database structure manually quite easily - see the overall database schema in this [MySQL Workbench file](https://github.com/lime-company/powerauth-server/tree/master/docs/sql/mysql/mysql-workbench-model.mwb):
 
-[[/resources/images/arch_db_structure.png]]
+![Database sturucture](https://github.com/lime-company/powerauth-server/wiki/resources/images/arch_db_structure.png)
 
 ## Table Documentation
 
