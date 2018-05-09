@@ -25,7 +25,7 @@ In order for the PowerAuth Server to work, you need to have a correct schema in 
 
 You can read more about PowerAuth Server database schema in following guide:
 
-- [Database Structure](Database-Structure.html)
+- [Database Structure](./Database-Structure)
 
 ## Connecting PowerAuth Server to Database
 
