@@ -7,9 +7,7 @@ This chapter explains how to deploy PowerAuth Server.
 
 ## Downloading PowerAuth Server WAR
 
-You can download the latest `powerauth-java-server.war` at the releases page:
-
-- https://github.com/lime-company/powerauth-server/releases
+You can download the latest `powerauth-java-server.war` at the [PowerAuth Server releases page](https://github.com/lime-company/powerauth-server/releases).
 
 ## Adding Database Connector on Classpath
 
