@@ -16,3 +16,7 @@
 - [SOAP Interface Methods](./SOAP-Service-Methods)
 - [Database Structure](./Database-Structure)
 - [Error Codes](./Server-Error-Codes)
+
+**Additional Topics**
+
+- [Encrypting DB Records](./Encrypting-Records-in-Database)
