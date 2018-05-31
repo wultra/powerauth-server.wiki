@@ -19,6 +19,7 @@ DB migration script for Oracle:
 --
 
 ALTER TABLE ADD SERVER_PRIVATE_KEY_ENCRYPTION NUMBER(10,0) DEFAULT 0;
+```
 
 DB migration script for MySQL:
 ```sql
@@ -27,3 +28,4 @@ DB migration script for MySQL:
 --
 
 ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) DEFAULT 0;
+```
