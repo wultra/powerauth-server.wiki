@@ -54,7 +54,7 @@ In order to achieve a consistency between activation record and encrypted server
 public SecretKey deriveSecretKey(SecretKey masterDbEncryptionKey, String userId, String activationId) {
     String base = activationId.getBytes("UTF-8");
     String salt = userId.getBytes("UTF-8");
-    byte[] index = PBKDF2.expand(base, salt, 10000, 16);
+    byte[] index = PBKDF2.expand(base, salt, 10000, 128);
     return KDF_INTERNAL.derive(masterDbEncryptionKey, index);
 }
 ```
