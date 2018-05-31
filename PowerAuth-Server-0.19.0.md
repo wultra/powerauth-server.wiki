@@ -29,3 +29,17 @@ DB migration script for MySQL:
 
 ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) DEFAULT 0;
 ```
+
+## Configuration changes
+
+We implemented application level encryption for server private keys. 
+
+Encryption of private keys can be enabled by setting the following property in application.properties:
+
+```
+powerauth.server.db.master.encryption.key=MTIzNDU2Nzg5MDEyMzQ1Ng==
+```
+
+When the property value is empty (default), encryption is not performed.
+
+For additional details, see: [Encrypting Records in Database](https://github.com/lime-company/powerauth-server/wiki/Encrypting-Records-in-Database).
