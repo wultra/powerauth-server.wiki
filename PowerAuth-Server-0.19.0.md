@@ -8,7 +8,8 @@ This guide contains instructions for migration from PowerAuth Server version 0.1
 ## Database changes
 
 Following DB changes occurred between version 0.18.0 and 0.19.0:
-* Table `pa_activation` - added column `blocked_reason`
+
+* Table `pa_activation` - added column `server_private_key_encryption` that indicates what application level encryption type is used to protect server private key.
 
 Migration scripts are available for Oracle and MySQL.
 
@@ -18,7 +19,7 @@ DB migration script for Oracle:
 --  Added Column SERVER_PRIVATE_KEY_ENCRYPTION in Table PA_ACTIVATION
 --
 
-ALTER TABLE ADD SERVER_PRIVATE_KEY_ENCRYPTION NUMBER(10,0) DEFAULT 0;
+ALTER TABLE PA_ACTIVATION ADD SERVER_PRIVATE_KEY_ENCRYPTION NUMBER(10,0) DEFAULT 0;
 ```
 
 DB migration script for MySQL:
@@ -45,14 +46,5 @@ powerauth.server.db.master.encryption.key=MTIzNDU2Nzg5MDEyMzQ1Ng==
 When the property value is empty (default), encryption is not performed.
 
 For additional details, see: [Encrypting Records in Database](https://github.com/lime-company/powerauth-server/wiki/Encrypting-Records-in-Database).
-
-### Number of iterations for PBKDF2 derivation function
-
-Encryption of private keys (see above) uses PBKDF2 function for derivation of the secret key used for encryption. The number of iterations used in the PBKDF2 function can be configured for PowerAuth server. Given that CPU power keeps increasing over time, this number will most likely be increased in future releases of PowerAuth server.
-
-```
-powerauth.server.crypto.pbkdf2.iterations=500000
-```
-
 
 
