@@ -69,6 +69,7 @@ BEGIN
 
 end;
 /
+```
 
 2. Deploy PowerAuth version 0.19.0.
 
