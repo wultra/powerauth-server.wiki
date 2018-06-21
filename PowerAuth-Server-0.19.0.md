@@ -117,3 +117,12 @@ spring.jmx.enabled=true
 ## Upgrade to Spring boot 2
 
 The whole PowerAuth stack now uses Spring boot 2. In case you integrate your application with PowerAuth using client APIs we recommend to migrate your application to Spring boot 2 to avoid compatiblity issues.
+
+## Improved logging of PowerAuth
+
+The whole PowerAuth stack now logs additional information on INFO log level. Depending on number of requests from mobile cliens the log files can increase in size. 
+
+In case you run into disk space issues due to log size, we recommend you take one of the following actions:
+* Configure log rotation in web container which hosts PowerAuth.
+* Change the default log level to `WARN` using configuration property `logging.level.root=WARN`.
+* Allocate more disk space for logs.
