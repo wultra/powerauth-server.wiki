@@ -35,14 +35,14 @@ ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) D
 
 ### Migration of sequences on Oracle
 
-In PowerAuth server versions up to 0.18.0 a single database sequence called 'HIBERNATE_SEQUENCE' was used.
+In PowerAuth server versions up to 0.18.0 a single database sequence `HIBERNATE_SEQUENCE` was used.
 It is preferable to use a dedicated sequence for generating IDs for different tables, thus in PowerAuth server version 0.19.0 this single sequence is migrated into multiple sequences.
 
 The migration consists of following steps:
 
 1. Create new database sequences
 
-This step can be executed while PowerAuth server is running. The PL/SQL script below allows up to 10000 new records to be generated before PowerAuth 0.19.0 is deployed (most of these records are audit records for signature verification in table PA_SIGNATURE_AUDIT). Depending on the time required for the deployment of PowerAuth 0.19.0 you can increase the value of expected new database records to a value higher than 10000.
+This step can be executed while PowerAuth server is running. The PL/SQL script below allows up to `10000` new records to be generated before PowerAuth 0.19.0 is deployed (most of these records are audit records for signature verification in table `PA_SIGNATURE_AUDIT`). Depending on the time required for the deployment of PowerAuth 0.19.0 you can increase the value of expected new database records to a value higher than `10000`.
 
 ```sql
 DECLARE
@@ -77,7 +77,7 @@ The application is restarted during deployment. Once the application is deployed
 
 3. Drop sequence HIBERNATE_SEQUENCE.
 
-Once PowerAuth version 0.19.0 is deployed, the old HIBERNATE_SEQUENCE is no longer required and can be safely dropped.
+Once PowerAuth version 0.19.0 is deployed, the old `HIBERNATE_SEQUENCE` sequence is no longer required and can be safely dropped.
 
 ```sql
   -- Drop old sequence HIBERNATE_SEQUENCE
