@@ -100,4 +100,7 @@ When the property value is empty (default), encryption is not performed.
 
 For additional details, see: [Encrypting Records in Database](https://github.com/lime-company/powerauth-server/wiki/Encrypting-Records-in-Database).
 
+## JDK 9 support
+
+PowerAuth version 0.19.0 supports Java 9. However, due to the short support cycle of Java 9 we recommend to use Java 8 in production for PowerAuth and wait with Java upgrade for Java 11 which will be the next long-term support release.
 
