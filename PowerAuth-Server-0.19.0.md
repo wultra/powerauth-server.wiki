@@ -114,3 +114,6 @@ If you need to use JMX for application monitoring, you can re-enable it using co
 spring.jmx.enabled=true
 ```
 
+## Upgrade to Spring boot 2
+
+The whole PowerAuth stack now uses Spring boot 2. In case you integrate your application with PowerAuth using client APIs we recommend to migrate your application to Spring boot 2 to avoid compatiblity issues.
