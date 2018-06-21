@@ -120,7 +120,7 @@ The whole PowerAuth stack now uses Spring boot 2. In case you integrate your app
 
 ## Improved logging of PowerAuth
 
-The whole PowerAuth stack now logs additional information on INFO log level. Depending on number of requests from mobile cliens the log files can increase in size. 
+The whole PowerAuth stack now logs additional information on INFO log level. Depending on number of requests from mobile devices the log files can increase in size. 
 
 In case you run into disk space issues due to log size, we recommend you take one of the following actions:
 * Configure log rotation in web container which hosts PowerAuth.
