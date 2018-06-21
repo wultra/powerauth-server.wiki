@@ -9,6 +9,8 @@ This guide contains instructions for migration from PowerAuth Server version 0.1
 
 Following DB changes occurred between version 0.18.0 and 0.19.0:
 
+## New database columns
+
 * Table `pa_activation` - added column `server_private_key_encryption` that indicates what application level encryption type is used to protect server private key.
 
 Migration scripts are available for Oracle and MySQL.
@@ -29,6 +31,56 @@ DB migration script for MySQL:
 --
 
 ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) DEFAULT 0;
+```
+
+### Migration of sequences on Oracle
+
+In PowerAuth server versions up to 0.18.0 a single database sequence called 'HIBERNATE_SEQUENCE' was used.
+It is preferable to use a dedicated sequence for generating IDs for different tables, thus in PowerAuth server version 0.19.0 this single sequence is migrated into multiple sequences.
+
+The migration consists of following steps:
+
+1. Create new database sequences
+
+This step can be executed while PowerAuth server is running. The PL/SQL script below allows up to 10000 new records to be generated before PowerAuth 0.19.0 is deployed (most of these records are audit records for signature verification in table PA_SIGNATURE_AUDIT). Depending on the time required for the deployment of PowerAuth 0.19.0 you can increase the value of expected new database records to a value higher than 10000.
+
+```sql
+DECLARE
+  value INTEGER;
+BEGIN
+  SELECT (HIBERNATE_SEQUENCE.nextval) + 10000
+  INTO value
+  FROM DUAL;
+
+  -- Branch sequence PA_APPLICATION_SEQ from HIBERNATE_SEQUENCE
+  execute immediate 'CREATE SEQUENCE PA_APPLICATION_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
+
+  -- Branch sequence PA_APPLICATION_VERSION_SEQ from HIBERNATE_SEQUENCE
+  execute immediate 'CREATE SEQUENCE PA_APPLICATION_VERSION_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
+
+  -- Branch sequence PA_MASTER_KEYPAIR_SEQ from HIBERNATE_SEQUENCE
+  execute immediate 'CREATE SEQUENCE PA_MASTER_KEYPAIR_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
+
+  -- Branch sequence PA_SIGNATURE_AUDIT_SEQ from HIBERNATE_SEQUENCE
+  execute immediate 'CREATE SEQUENCE PA_SIGNATURE_AUDIT_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
+
+  -- Create new sequence PA_ACTIVATION_HISTORY_SEQ
+  execute immediate 'CREATE SEQUENCE PA_ACTIVATION_HISTORY_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE';
+
+end;
+/
+
+2. Deploy PowerAuth version 0.19.0.
+
+The application is restarted during deployment. Once the application is deployed, new database sequences created in script from step 1 are used.
+
+3. Drop sequence HIBERNATE_SEQUENCE.
+
+Once PowerAuth version 0.19.0 is deployed, the old HIBERNATE_SEQUENCE is no longer required and can be safely dropped.
+
+```sql
+  -- Drop old sequence HIBERNATE_SEQUENCE
+  DROP SEQUENCE HIBERNATE_SEQUENCE';
 ```
 
 ## Configuration changes
