@@ -125,7 +125,7 @@ The whole PowerAuth stack now logs additional information on INFO log level. Dep
 In case you run into disk space issues due to log size, we recommend you take one of the following actions:
 * Configure log rotation in web container which hosts PowerAuth.
 * Change the default log level to `WARN` using configuration property:
-```
+```properties
 logging.level.root=WARN
 ```
 * Allocate more disk space for logs.
