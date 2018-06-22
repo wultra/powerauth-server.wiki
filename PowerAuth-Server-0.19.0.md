@@ -106,9 +106,9 @@ PowerAuth version 0.19.0 supports Java 9. However, due to the short support cycl
 
 ## JMX disabled by default
 
-JMX (Java Management Extensions) is now disabled by default. This change slightly descreases startup time of PowerAuth and avoids unecessary exposing of information about PowerAuth Java processes. 
+Spring JMX (Java Management Extensions) is now disabled by default. This change slightly descreases startup time of PowerAuth and avoids unecessary exposing of information about PowerAuth data sources. 
 
-If you need to use JMX for application monitoring, you can re-enable it using configuration property:
+If you want to enable Spring JMX, you can re-enable it using configuration property:
 
 ```properties
 spring.jmx.enabled=true
