@@ -1,8 +1,11 @@
 Offline signatures are used in case when the mobile device is not connected to the internet. An intermediate web application with connection to the PowerAuth server can generate a QR code which is scanned by the mobile device and an offline signature is generated based on scanned QR code data. The offline signature consists of digits which can be rewritten into the web application which performs online code verification against PowerAuth server.
 
 The following endpoints are available for offline signatures:
+1. [Generating personalized offline signature payload](./Generating-personalized-offline-signature-payload)
+2. [Generating non-personalized offline signature payload](./Generating-non-personalized-offline-signature payload)
+3. [Verifying offline signatures](./Verifying-offline-signatures)
 
-1. Generating personalized offline signature payload
+## Generating personalized offline signature payload
 
 Personalized offline signatures are used when activation ID is known (e.g. an activated mobile token). A typical use case is offline verification of signature for payments.
 
@@ -12,7 +15,7 @@ For Web Flow the format of request `data` is documented in the [Offline Signatur
 
 The `offlineData` in response already contains all data required to display a QR code. The validity of the QR code should be verified by computing the ECDSA signature of `offlineData` content before the computed signature and comparing it with the `ECDSA_SIGNATURE` in `offlineData`. The `nonce` in response will be required during offline signature verification step.
 
-2. Generating non-personalized offline signature payload
+## Generating non-personalized offline signature payload
 
 Non-personalized offline signatures are used when activation ID is not known. A typical use case is offline verification for login operation.
 
@@ -22,7 +25,7 @@ For Web Flow the format of request data is documented in the [Offline Signatures
 
 The `offlineData` in response already contains all data required to display a QR code. The validity of the QR code should be verified by computing the ECDSA signature of `offlineData` content before the computed signature and comparing it with the `ECDSA_SIGNATURE` in `offlineData`. The `nonce` in response will be required during offline signature verification step.
 
-3. Verifying offline signatures
+## Verifying offline signatures
 
 Once the mobile device successfully scans the QR code and verifies the QR code data signature, the signature of the data related to the operation can be computed as described in [Computing and Validating Signatures](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures). The generated signature can be verified against PowerAuth server.
 
