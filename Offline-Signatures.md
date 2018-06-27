@@ -8,7 +8,7 @@ Personalized offline signatures are used when activation ID is known (e.g. an ac
 
 SOAP method: [createPersonalizedOfflineSignaturePayload](./SOAP-Service-Methods#method-createpersonalizedofflinesignaturepayload)
 
-For Web Flow the format of request `data` is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code#template-details) documentation chapter.
+For Web Flow the format of request `data` is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation chapter.
 
 The `offlineData` in response already contains all data required to display a QR code. The `nonce` in response will be required during offline signature verification step.
 
@@ -18,7 +18,7 @@ Non-personalized offline signatures are used when activation ID is not known. A 
 
 SOAP method: [createNonPersonalizedOfflineSignaturePayload](./SOAP-Service-Methods#method-createpersonalizedofflinesignaturepayload)
 
-For Web Flow the format of request data is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code#template-details) documentation chapter.
+For Web Flow the format of request data is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation chapter.
 
 The `offlineData` in response already contains all data required to display a QR code. The `nonce` in response will be required during offline signature verification step.
 
