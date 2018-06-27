@@ -24,7 +24,7 @@ The `offlineData` in response already contains all data required to display a QR
 
 3. Verifying offline signatures
 
-Once the mobile device successfully scans the QR code, the signature of the data related to the operation can be computed as described in [Computing and Validating Signatures](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures). The generated signature can be verified against PowerAuth server.
+Once the mobile device successfully scans the QR code and verifies the QR code data signature, the signature of the data related to the operation can be computed as described in [Computing and Validating Signatures](https://github.com/lime-company/powerauth-crypto/wiki/Computing-and-Validating-Signatures). The generated signature can be verified against PowerAuth server.
 
 SOAP method: [verifyOfflineSignature](./SOAP-Service-Methods#method-verifyofflinesignature)
 
