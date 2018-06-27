@@ -48,14 +48,14 @@ public byte[] decrypt(byte[] record, SecretKey derivedDbEncryptionKey) {
 }
 ```
 
-In order to achieve a consistency between activation record and encrypted server private key (to prevent a partial record swap attack, where admin replaces part of the record with own known values), we pay special attention to how we derive the encryption key from `MASTER_DB_ENCRYPTION_KEY` in the above mentioned routines. The encryption key `DERIVED_DB_ENCRYPTION_KEY` is derived from the master DB encryption key `MASTER_DB_ENCRYPTION_KEY` using a [KDF_INTERNAL](https://github.com/lime-company/powerauth-crypto/wiki/Basic-definitions) function, with a user ID and activation ID derivate as a base for deriving the `index` (using `PBKDF2` algorithm), like so:
+In order to achieve a consistency between activation record and encrypted server private key (to prevent a partial record swap attack, where admin replaces part of the record with own known values), we pay special attention to how we derive the encryption key from `MASTER_DB_ENCRYPTION_KEY` in the above mentioned routines. The encryption key `DERIVED_DB_ENCRYPTION_KEY` is derived from the master DB encryption key `MASTER_DB_ENCRYPTION_KEY` using a [KDF_INTERNAL](https://github.com/lime-company/powerauth-crypto/wiki/Basic-definitions) function, with a user ID and activation ID in concatenated String as a base for deriving the `index`, like so:
 
 ```java
 public SecretKey deriveSecretKey(SecretKey masterDbEncryptionKey, String userId, String activationId) {
-    String base = activationId.getBytes("UTF-8");
-    String salt = userId.getBytes("UTF-8");
-    byte[] index = PBKDF2.expand(base, salt, 500000, 128);
-    return KDF_INTERNAL.derive(masterDbEncryptionKey, index);
+    // Use concatenated user ID and activation ID bytes as index for KDF_INTERNAL
+    byte[] index = (userId + "&" + activationId).getBytes();
+    // Derive secretKey from master DB encryption key using KDF_INTERNAL with constructed index
+    return KDF_INTERNAL.deriveSecretKeyHmac(masterDbEncryptionKey, index);
 }
 ```
 
