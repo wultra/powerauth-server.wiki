@@ -580,7 +580,7 @@ Create a data payload used as a challenge for personalized off-line signatures.
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
-| `String` | `data` | Data for the signature |
+| `String` | `data` | Data for the signature, for normalized value see the [Offline Signatures QR code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation |
 
 #### Response
 
@@ -589,7 +589,7 @@ Create a data payload used as a challenge for personalized off-line signatures.
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `offlineData` | Data for QR code in format: `{DATA}\n{NONCE}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
-| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
+| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` (available separately for easy access) |
 
 ### Method 'createNonPersonalizedOfflineSignaturePayload'
 
@@ -602,7 +602,7 @@ Create a data payload used as a challenge for non-personalized off-line signatur
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `applicationId` | An identifier of an application |
-| `String` | `data` | Data for the signature |
+| `String` | `data` | Data for the signature, for normalized value see the [Offline Signatures QR code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation |
 
 #### Response
 
@@ -611,7 +611,7 @@ Create a data payload used as a challenge for non-personalized off-line signatur
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `offlineData` | Data for QR code in format: `{DATA}\n{NONCE}\n{KEY_MASTER_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
-| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
+| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` (available separately for easy access) |
 
 ### Method 'verifyOfflineSignature'
 
