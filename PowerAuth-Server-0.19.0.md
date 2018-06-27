@@ -129,3 +129,14 @@ In case you run into disk space issues due to log size, we recommend you take on
 logging.level.root=WARN
 ```
 * Allocate more disk space for logs.
+
+## Offline signature endpoints
+
+In previous releases, there was only one common endpoint for offline signature payloads: 
+* `createOfflineSignaturePayload`
+
+In release 0.19.0 this endpoint has been split into two endpoints depending on whether the signature is personalized or non-personalized:
+* `createPersonalizedOfflineSignaturePayload`
+* `createNonPersonalizedOfflineSignaturePayload` 
+
+For more information about migration to the new endpoints, see [Offline Signatures](./Offline-Signatures).
