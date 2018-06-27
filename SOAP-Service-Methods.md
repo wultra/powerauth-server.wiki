@@ -580,7 +580,7 @@ Create a data payload used as a challenge for personalized off-line signatures.
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
-| `String` | `data` | Base64 encoded data for the signature |
+| `String` | `data` | Data for the signature |
 
 #### Response
 
@@ -588,7 +588,7 @@ Create a data payload used as a challenge for personalized off-line signatures.
 
 | Type | Name | Description |
 |------|------|-------------|
-| `String` | `offlineData` | Base64 encoded data for QR code in format: `{DATA}\n{NONCE}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
+| `String` | `offlineData` | Data for QR code in format: `{DATA}\n{NONCE}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
 | `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
 
 ### Method 'createNonPersonalizedOfflineSignaturePayload'
@@ -602,7 +602,7 @@ Create a data payload used as a challenge for non-personalized off-line signatur
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `applicationId` | An identifier of an application |
-| `String` | `data` | Base64 encoded data for the signature |
+| `String` | `data` | Data for the signature |
 
 #### Response
 
@@ -610,7 +610,7 @@ Create a data payload used as a challenge for non-personalized off-line signatur
 
 | Type | Name | Description |
 |------|------|-------------|
-| `String` | `offlineData` | Base64 encoded data for QR code in format: `{DATA}\n{NONCE}\n{KEY_MASTER_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
+| `String` | `offlineData` | Data for QR code in format: `{DATA}\n{NONCE}\n{KEY_MASTER_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
 | `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
 
 ### Method 'verifyOfflineSignature'
