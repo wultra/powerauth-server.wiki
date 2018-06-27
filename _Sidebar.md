@@ -20,3 +20,4 @@
 **Additional Topics**
 
 - [Encrypting DB Records](./Encrypting-Records-in-Database)
+- [Offline Signatures](./Offline-Signatures)
