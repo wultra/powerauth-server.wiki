@@ -2,7 +2,7 @@ Offline signatures are used in case when the mobile device is not connected to t
 
 The following endpoints are available for offline signatures:
 1. [Generating personalized offline signature payload](./Generating-personalized-offline-signature-payload)
-2. [Generating non-personalized offline signature payload](./Generating-non-personalized-offline-signature payload)
+2. [Generating non-personalized offline signature payload](./Generating-nonpersonalized-offline-signature payload)
 3. [Verifying offline signatures](./Verifying-offline-signatures)
 
 ## Generating personalized offline signature payload
