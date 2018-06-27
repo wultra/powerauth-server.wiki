@@ -80,6 +80,8 @@ Get the server status information.
 | `String` | `applicationName` | A name of the application, the default value is `powerauth`. The value may be overriden by setting`powerauth.service.applicationName` property.
 | `String` | `applicationDisplayName` | A human readable name of the application, default value is "PowerAuth Server". The value may be overriden by setting `powerauth.service.applicationDisplayName` property. |
 | `String` | `applicationEnvironment` | An identifier of the environment, by default, the value is empty. The value may be overriden by setting `powerauth.service.applicationEnvironment` property. |
+| `String` | `version` | Version of PowerAuth server. |
+| `String` | `buildTime` | Timestamp when the powerauth-server.war file was built. |
 | `DateTime` | `timestamp` | A current system timestamp. |
 
 ### Method 'getErrorCodeList'
