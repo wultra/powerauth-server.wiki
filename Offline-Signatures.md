@@ -10,7 +10,7 @@ SOAP method: [createPersonalizedOfflineSignaturePayload](./SOAP-Service-Methods#
 
 For Web Flow the format of request `data` is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation chapter.
 
-The `offlineData` in response already contains all data required to display a QR code. The `nonce` in response will be required during offline signature verification step.
+The `offlineData` in response already contains all data required to display a QR code. The validity of the QR code should be verified by computing the ECDSA signature of `offlineData` content before the computed signature and comparing it with the `ECDSA_SIGNATURE` in `offlineData`. The `nonce` in response will be required during offline signature verification step.
 
 2. Generating non-personalized offline signature payload
 
@@ -20,7 +20,7 @@ SOAP method: [createNonPersonalizedOfflineSignaturePayload](./SOAP-Service-Metho
 
 For Web Flow the format of request data is documented in the [Offline Signatures QR Code](https://github.com/lime-company/powerauth-webflow/wiki/Off-line-Signatures-QR-Code) documentation chapter.
 
-The `offlineData` in response already contains all data required to display a QR code. The `nonce` in response will be required during offline signature verification step.
+The `offlineData` in response already contains all data required to display a QR code. The validity of the QR code should be verified by computing the ECDSA signature of `offlineData` content before the computed signature and comparing it with the `ECDSA_SIGNATURE` in `offlineData`. The `nonce` in response will be required during offline signature verification step.
 
 3. Verifying offline signatures
 
