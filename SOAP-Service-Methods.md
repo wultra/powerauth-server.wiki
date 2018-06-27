@@ -31,7 +31,8 @@ Following methods are published using the service:
     - [verifySignature](#method-verifysignature)
     - [verifyECDSASignature](#method-verifyecdsasignature)
 - Offline Signatures
-    - [createOfflineSignaturePayload](#method-createofflinesignaturepayload)
+    - [createPersonalizedOfflineSignaturePayload](#method-createpersonalizedofflinesignaturepayload)
+    - [createNonPersonalizedOfflineSignaturePayload](#method-createnonpersonalizedofflinesignaturepayload)
     - [verifyOfflineSignature](#method-verifyofflinesignature)
 - Token Based Authentication
     - [createToken](#method-createtoken)
@@ -568,31 +569,49 @@ Verify asymmetric ECDSA signature correctness for given activation and data.
 |------|------|-------------|
 | `Boolean` | `signatureValid` | Indicates if the ECDSA signature was correctly validated or if it was invalid (incorrect) |
 
-### Method 'createOfflineSignaturePayload'
+### Method 'createPersonalizedOfflineSignaturePayload'
 
-Create a data payload used as a challenge for off-line signatures.
+Create a data payload used as a challenge for personalized off-line signatures.
 
 #### Request
 
-`CreateOfflineSignaturePayloadRequest`
+`CreatePersonalizedOfflineSignaturePayloadRequest`
 
 | Type | Name | Description |
 |------|------|-------------|
 | `String` | `activationId` | An identifier of an activation |
 | `String` | `data` | Base64 encoded data for the signature |
-| `String` | `message` | String message used for visual representation of the operation |
 
 #### Response
 
-`CreateOfflineSignaturePayloadResponse`
+`CreatePersonalizedOfflineSignaturePayloadResponse`
 
 | Type | Name | Description |
 |------|------|-------------|
-| `String` | `data` | Base64 encoded data for the signature (same data as in request) |
-| `String` | `message` | String message used for visual representation of the operation (same data as in request) |
-| `String` | `dataHash` | Data hash, presented as the actual challenge for signing. |
-| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64 |
-| `String` | `signature` | ECDSA signature of the payload using associated master private key |
+| `String` | `offlineData` | Base64 encoded data for QR code in format: `{DATA}\n{NONCE}\n{KEY_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
+| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
+
+### Method 'createNonPersonalizedOfflineSignaturePayload'
+
+Create a data payload used as a challenge for non-personalized off-line signatures.
+
+#### Request
+
+`CreateNonPersonalizedOfflineSignaturePayloadRequest`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `applicationId` | An identifier of an application |
+| `String` | `data` | Base64 encoded data for the signature |
+
+#### Response
+
+`CreateNonPersonalizedOfflineSignaturePayloadResponse`
+
+| Type | Name | Description |
+|------|------|-------------|
+| `String` | `offlineData` | Base64 encoded data for QR code in format: `{DATA}\n{NONCE}\n{KEY_MASTER_SERVER_PRIVATE_INDICATOR}{ECDSA_SIGNATURE}` |
+| `String` | `nonce` | Random cryptographic nonce, 16B encoded in Base64, same nonce as in `offlineData` |
 
 ### Method 'verifyOfflineSignature'
 
