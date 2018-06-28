@@ -50,7 +50,12 @@ ALTER TABLE "PA_ACTIVATION_HISTORY" ADD CONSTRAINT "HISTORY_ACTIVATION_FK" FOREI
 --
 
 CREATE SEQUENCE "ACTIVATION_HISTORY_SEQ" MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE;
+```
 
+In case you create the table and sequence by a different user than owner of the PowerAuth schema, grant access to this table (change `powerauth` to actual DB schema name in case it differs in your deployment):
+```sql
+GRANT ALL PRIVILEGES ON powerauth.PA_APPLICATION_SEQ TO powerauth;
+GRANT ALL PRIVILEGES ON powerauth.ACTIVATION_HISTORY_SEQ TO powerauth;
 ```
 
 DB migration script for MySQL:
