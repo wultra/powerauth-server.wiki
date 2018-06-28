@@ -94,9 +94,9 @@ Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer requi
 
 ```sql
   -- Drop old sequence HIBERNATE_SEQUENCE
-  DROP SEQUENCE HIBERNATE_SEQUENCE';
+  DROP SEQUENCE HIBERNATE_SEQUENCE;
   -- Drop old sequence ACTIVATION_HISTORY_SEQ
-  DROP SEQUENCE ACTIVATION_HISTORY_SEQ';
+  DROP SEQUENCE ACTIVATION_HISTORY_SEQ;
 ```
 
 ## Configuration changes
