@@ -71,6 +71,15 @@ end;
 /
 ```
 
+In case you create the sequences by a different user than owner of the PowerAuth schema, grant access to this table (change `powerauth` to actual DB schema name in case it differs in your deployment):
+```sql
+GRANT ALL PRIVILEGES ON powerauth.PA_APPLICATION_SEQ TO powerauth;
+GRANT ALL PRIVILEGES ON powerauth.PA_APPLICATION_VERSION_SEQ TO powerauth;
+GRANT ALL PRIVILEGES ON powerauth.PA_MASTER_KEYPAIR_SEQ TO powerauth;
+GRANT ALL PRIVILEGES ON powerauth.PA_SIGNATURE_AUDIT_SEQ TO powerauth;
+GRANT ALL PRIVILEGES ON powerauth.PA_ACTIVATION_HISTORY_SEQ TO powerauth;
+```
+
 2. Deploy PowerAuth version 0.19.0.
 
 The application is restarted during deployment. Once the application is deployed, new database sequences created in script from step 1 are used.
