@@ -47,6 +47,7 @@ This step can be executed while PowerAuth server is running. The PL/SQL script b
 ```sql
 DECLARE
   value INTEGER;
+  value_history INTEGER;
 BEGIN
   SELECT (HIBERNATE_SEQUENCE.nextval) + 10000
   INTO value
