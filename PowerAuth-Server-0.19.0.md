@@ -88,7 +88,7 @@ GRANT ALL PRIVILEGES ON powerauth.PA_ACTIVATION_HISTORY_SEQ TO powerauth;
 
 The application is restarted during deployment. Once the application is deployed, new database sequences created in script from step 1 are used.
 
-3. Drop sequence HIBERNATE_SEQUENCE.
+3. Drop old sequences.
 
 Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer required and can be safely dropped.
 
