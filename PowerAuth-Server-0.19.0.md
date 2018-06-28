@@ -52,6 +52,10 @@ BEGIN
   INTO value
   FROM DUAL;
 
+  SELECT (ACTIVATION_HISTORY_SEQ.nextval) + 10000
+  INTO value_history
+  FROM DUAL;
+
   -- Branch sequence PA_APPLICATION_SEQ from HIBERNATE_SEQUENCE
   execute immediate 'CREATE SEQUENCE PA_APPLICATION_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
 
@@ -65,7 +69,7 @@ BEGIN
   execute immediate 'CREATE SEQUENCE PA_SIGNATURE_AUDIT_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value || ' CACHE 20 NOORDER NOCYCLE';
 
   -- Create new sequence PA_ACTIVATION_HISTORY_SEQ
-  execute immediate 'CREATE SEQUENCE PA_ACTIVATION_HISTORY_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER NOCYCLE';
+  execute immediate 'CREATE SEQUENCE PA_ACTIVATION_HISTORY_SEQ MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH ' || value_history || ' CACHE 20 NOORDER NOCYCLE';
 
 end;
 /
@@ -86,11 +90,13 @@ The application is restarted during deployment. Once the application is deployed
 
 3. Drop sequence HIBERNATE_SEQUENCE.
 
-Once PowerAuth version 0.19.0 is deployed, the old `HIBERNATE_SEQUENCE` sequence is no longer required and can be safely dropped.
+Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer required and can be safely dropped.
 
 ```sql
   -- Drop old sequence HIBERNATE_SEQUENCE
   DROP SEQUENCE HIBERNATE_SEQUENCE';
+  -- Drop old sequence ACTIVATION_HISTORY_SEQ
+  DROP SEQUENCE ACTIVATION_HISTORY_SEQ';
 ```
 
 ## Configuration changes
