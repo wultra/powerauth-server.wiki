@@ -90,7 +90,7 @@ The application is restarted during deployment. Once the application is deployed
 
 3. Drop old sequences.
 
-Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer required and can be safely dropped.
+Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer required and can be dropped. However, if you want to be able do downgrade PowerAuth you can keep the sequences in database until version 0.19.0 is fully tested.
 
 ```sql
   -- Drop old sequence HIBERNATE_SEQUENCE
