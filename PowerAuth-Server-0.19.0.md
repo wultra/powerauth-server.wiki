@@ -106,7 +106,7 @@ Once PowerAuth version 0.19.0 is deployed, the old sequences are no longer requi
 
 We implemented application level encryption for server private keys. 
 
-Encryption of private keys can be enabled by setting the following property in application.properties:
+Encryption of private keys can be enabled by setting the following property in`application.properties` (don't reuse this exact key):
 
 ```
 powerauth.server.db.master.encryption.key=MTIzNDU2Nzg5MDEyMzQ1Ng==
