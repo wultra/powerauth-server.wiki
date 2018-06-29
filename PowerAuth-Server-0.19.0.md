@@ -21,7 +21,7 @@ DB migration script for Oracle:
 --  Added Column SERVER_PRIVATE_KEY_ENCRYPTION in Table PA_ACTIVATION
 --
 
-ALTER TABLE PA_ACTIVATION ADD SERVER_PRIVATE_KEY_ENCRYPTION NUMBER(10,0) NOT NULL DEFAULT 0;
+ALTER TABLE PA_ACTIVATION ADD SERVER_PRIVATE_KEY_ENCRYPTION NUMBER(10,0) DEFAULT 0 NOT NULL;
 ```
 
 DB migration script for MySQL:
@@ -30,7 +30,7 @@ DB migration script for MySQL:
 --  Added column server_private_key_encryption in table pa_activation
 --
 
-ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) NOT NULL DEFAULT 0;
+ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) DEFAULT 0 NOT NULL;
 ```
 
 ### Migration of sequences on Oracle
