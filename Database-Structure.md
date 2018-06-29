@@ -70,6 +70,7 @@ Columns:
 | failed_attempts  | BIGINT(20) | - | Number of failed signature verification attempts. |
 | max_failed_attempts | BIGINT(20) | - | Number of maximum allowed failed signature verification attempts. After value of "failed_attempts" matches this value, activation becomes blocked (activation_status = 4, BLOCKED) |
 | server_private_key_base64 | TEXT | - | Server private key, encoded as Base64 |
+| server_private_key_encryption | INT(11) | - | Indication whether server private key is encrypted (0 = no encryption, 1 = AES_HMAC)
 | server_public_key_base64 | TEXT | - | Server public key, encoded as Base64 |
 | master_keypair_id | BIGINT(20) | foreign key: pa\_master\_keypair.id | Master Key Pair identifier, used during the activation process |
 | timestamp_created | DATETIME | - | Timestamp of the record creation. |
