@@ -20,5 +20,14 @@ PowerAuth Server may return following errors:
 | ERR0010    | Key with invalid format was provided. | In case the cryptographic method in initActivation method was provided with a key in incorrect format. |
 | ERR0011    | Invalid input parameter format. | Provided data was not in a correct format. For example, values that were expected to be Base64 encoded or dates in specific date format were invalid. |
 | ERR0012    | Invalid Signature Provided. | Signature verification failed since the verification process computed a different signature than the one that was provided by a client. |
+| ERR0013    | Unable to compute signature. | It was not possible to compute the signature. |
+| ERR0014    | Invalid URL format. | Provided URL has invalid format. |
+| ERR0015    | Invalid application. | Application or application version does not exist. |
+| ERR0016    | Invalid token. | Token with given token ID does not exist. |
+| ERR0017    | Encryption failed. | Data encryption failed. |
+| ERR0018    | Decryption failed. | Data decryption failed. |
+| ERR0019    | Unable to generate token. | Token was not successfully generated. |
+| ERR0020    | Missing master DB encryption key. | Master DB encryption key is not configured. |
+| ERR0021    | Unsupported encryption mode. | Configured encryption mode is not supported. |
 
 For each of these issues, more details about the specific nature and cause can be found in the server log.
