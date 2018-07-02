@@ -156,3 +156,7 @@ In release 0.19.0 this endpoint has been split into two endpoints depending on w
 * `createNonPersonalizedOfflineSignaturePayload` 
 
 For more information about migration to the new endpoints, see [Offline Signatures](./Offline-Signatures).
+
+## Updated error codes
+
+Due to new functionality the list of [PowerAuth server error codes](./Server-Error-Codes) has been updated. If you are not using the error code list, you can ignore this change.
