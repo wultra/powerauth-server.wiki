@@ -9,7 +9,7 @@ In order to improve the security of the keys stored in the database, we recommen
 
 As a basic security measure, we suggest using data encryption support of your database engine to protect the records stored in the database. Most of the database engines support the mechanism of "transparent data encryption", see for example:
 
-- [Oracle](https://docs.oracle.com/cloud/latest/db121/ASOAG/asotrans.htm)
+- [Oracle](https://docs.oracle.com/en/database/oracle/oracle-database/12.2/asoag/asopart1.html)
 - [MySQL](https://dev.mysql.com/doc/mysql-secure-deployment-guide/5.7/en/secure-deployment-data-encryption.html)
 
 ## Additional Private Key Encryption
