@@ -35,7 +35,7 @@ ALTER TABLE `pa_activation` ADD COLUMN `server_private_key_encryption` INT(11) D
 
 ### Migration of sequences on Oracle
 
-In PowerAuth server versions up to 0.18.0 a single database sequence `HIBERNATE_SEQUENCE` was used for most ID generation in most database tables (with exception of sequence `ACTIVATION_HISTORY_SEQ` introduced in release 0.18.0). It is preferable to use a dedicated sequence for generating IDs for different tables, thus in PowerAuth server version 0.19.0 this single sequence is migrated into multiple sequences.
+In PowerAuth server versions up to 0.18.0 a single database sequence `HIBERNATE_SEQUENCE` was used for ID generation in most database tables (with exception of sequence `ACTIVATION_HISTORY_SEQ` introduced in release 0.18.0). It is preferable to use a dedicated sequence for generating IDs for different tables, thus in PowerAuth server version 0.19.0 this single sequence is migrated into multiple sequences.
 
 The migration consists of following steps:
 
