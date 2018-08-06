@@ -75,7 +75,7 @@ end;
 /
 ```
 
-In case you create the sequences by a different user than owner of the PowerAuth schema, grant access to this table (change `powerauth` to actual DB schema name in case it differs in your deployment):
+In case you create the sequences by a different user than owner of the PowerAuth schema, grant privileges on these sequences to the user used for PowerAuth (change `powerauth` to actual DB schema name in case it differs in your deployment):
 ```sql
 GRANT ALL PRIVILEGES ON powerauth.PA_APPLICATION_SEQ TO powerauth;
 GRANT ALL PRIVILEGES ON powerauth.PA_APPLICATION_VERSION_SEQ TO powerauth;
