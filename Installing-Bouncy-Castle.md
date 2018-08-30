@@ -40,6 +40,8 @@ _Warning: Configuring Bouncy Castle as the first provider (security.provider.1) 
 You can get the Bouncy Castle provider here:
 https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on
 
+## Testing BC Installation
+
 You can test the installation using our [simple Java utility](https://github.com/wultra/powerauth-server/wiki/resources/util/check-bc.jar):
 
 ```sh
