@@ -3,9 +3,11 @@ layout: page
 title: Installing Bouncy Castle
 ---
 
-In order to function correctly, PowerAuth 2.0 software requires Bouncy Castle to be available. While some servers, such as Wildfly, already come with own BC version, other servers, for example Tomcat, requires BC to be installed system-wide.
+In order to function correctly, PowerAuth software requires Bouncy Castle to be available. While some servers, such as Wildfly, already come with own BC version, other servers, for example Tomcat, requires BC to be installed system-wide. You also need to install BC for testing the server via our command-line utility.
 
- You can do so by:
+## Java 8
+
+You can install Bouncy Castle in your system by:
 
 1. Copying [`bcprov-jdk15on.jar`](https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on) to your `${JDK_HOME}/jre/lib/ext` folder.
 2. Adding a following record to your `${JDK_HOME}/jre/lib/security/java.security`:
@@ -37,3 +39,9 @@ _Warning: Configuring Bouncy Castle as the first provider (security.provider.1) 
 
 You can get the Bouncy Castle provider here:
 https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on
+
+You can test the installation using our [simple Java utility](https://github.com/wultra/powerauth-server/wiki/resources/util/check-bc.jar):
+
+```sh
+$ java -jar check-bc.jar
+```
