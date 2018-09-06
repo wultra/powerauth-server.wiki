@@ -55,10 +55,10 @@ import java.security.Security;
 
 public class SimpleTest
 {
-    public static void main (String[] args)
+    public static void main(String[] args)
     {
-        String Name= "BC";
-        if (Security.getProvider(Name) == null)
+        String name = "BC";
+        if (Security.getProvider(name) == null)
         {
             System.out.println("not installed");
         }
