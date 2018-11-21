@@ -5,7 +5,7 @@ title: Migration from 0.19.0 to 0.21.0
 
 This guide contains instructions for migration from PowerAuth Server version 0.19.0 to version 0.21.0.
 
-## Database changes
+## Database Changes
 
 Following DB changes occurred between version 0.19.0 and 0.21.0:
 - Table `PA_ACTIVATION` - added columns `CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0
@@ -96,4 +96,25 @@ ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_ID_SHORT;
 --  Dropped Column ACTIVATION_OTP in Table PA_ACTIVATION
 --
 ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_OTP;
+```
+
+## Database Indexes
+
+We have added database indexes into the official DDL scripts. In case you already added your own indexes to PowerAuth, please check that all required indexes are present. Otherwise you can add all of the indexes using provided SQL script.
+
+Index definition which was tested on Oracle, MySQL and PostgreSQL:
+```
+CREATE INDEX PA_ACTIVATION_CODE ON PA_ACTIVATION(ACTIVATION_CODE);
+
+CREATE INDEX PA_ACTIVATION_USER_ID ON PA_ACTIVATION(USER_ID);
+
+CREATE INDEX PA_ACTIVATION_HISTORY_CREATED ON PA_ACTIVATION_HISTORY(TIMESTAMP_CREATED);
+
+CREATE INDEX PA_APP_VERSION_APP_KEY ON PA_APPLICATION_VERSION(APPLICATION_KEY);
+
+CREATE INDEX PA_APP_CALLBACK_APP ON PA_APPLICATION_CALLBACK(APPLICATION_ID);
+
+CREATE INDEX PA_INTEGRATION_TOKEN ON PA_INTEGRATION(CLIENT_TOKEN);
+
+CREATE INDEX PA_SIGNATURE_AUDIT_CREATED ON PA_SIGNATURE_AUDIT(TIMESTAMP_CREATED);
 ```
