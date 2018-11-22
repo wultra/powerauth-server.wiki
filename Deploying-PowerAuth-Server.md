@@ -5,6 +5,13 @@ title: Deploying PowerAuth Server
 
 This chapter explains how to deploy PowerAuth Server.
 
+## Supported Databases
+
+Following databases are supported:
+- Oracle 12c and higher
+- PostgreSQL 10 and higher
+- MySQL 8 and higher
+
 ## Downloading PowerAuth Server WAR
 
 You can download the latest `powerauth-java-server.war` at the [PowerAuth Server releases page](https://github.com/lime-company/powerauth-server/releases).
