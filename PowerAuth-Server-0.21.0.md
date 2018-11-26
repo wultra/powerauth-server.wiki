@@ -118,3 +118,9 @@ CREATE UNIQUE INDEX PA_INTEGRATION_TOKEN ON PA_INTEGRATION(CLIENT_TOKEN);
 
 CREATE INDEX PA_SIGNATURE_AUDIT_CREATED ON PA_SIGNATURE_AUDIT(TIMESTAMP_CREATED);
 ```
+
+### Activation Short ID Change to Activation Code
+
+The following setting `generateActivationShortIdIterations` in PowerAuth server `application.properties` configuration has been replaced by `generateActivationCodeIterations`. In case you do not customize this setting, you can safely ignore this change.
+
+The `UNABLE_TO_GENERATE_SHORT_ACTIVATION_ID` error code has been changed to `UNABLE_TO_GENERATE_ACTIVATION_CODE`. In case you do not process the PowerAuth server error codes, you can safely ignore this change.
