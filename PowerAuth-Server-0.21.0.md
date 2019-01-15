@@ -11,6 +11,7 @@ Following DB changes occurred between version 0.19.0 and 0.21.0:
 - Table `PA_ACTIVATION` - added columns `CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0
 - Table `PA_ACTIVATION` - column `ACTIVATION_CODE` replaces `ACTIVATION_ID_SHORT` and `ACTIVATION_OTP` in PowerAuth protocol version 3.0
 - Table `PA_SIGNATURE_AUDIT` - added columns `ACTIVATION_CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0
+- Table `PA_ACTIVATION` - added column `TIMESTAMP_LAST_CHANGE`
 
 Migration script for Oracle:
 ```
