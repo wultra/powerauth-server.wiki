@@ -7,6 +7,7 @@ Following DB changes occurred between version 0.19.0 and 0.21.0:
 - Table `PA_ACTIVATION` - added columns `CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0
 - Table `PA_ACTIVATION` - column `ACTIVATION_CODE` replaces `ACTIVATION_ID_SHORT` and `ACTIVATION_OTP` in PowerAuth protocol version 3.0
 - Table `PA_SIGNATURE_AUDIT` - added columns `ACTIVATION_CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0
+- Table `PA_ACTIVATION` - added column `TIMESTAMP_LAST_CHANGE`
 
 Migration script for Oracle:
 ```sql
@@ -41,6 +42,11 @@ ALTER TABLE PA_SIGNATURE_AUDIT ADD VERSION NUMBER(2,0) DEFAULT 2;
 UPDATE PA_ACTIVATION SET ACTIVATION_CODE = ACTIVATION_ID_SHORT || '-' || ACTIVATION_OTP;
 
 --
+-- Added column TIMESTAMP_LAST_CHANGE in Table PA_ACTIVATION
+--
+ALTER TABLE PA_ACTIVATION ADD TIMESTAMP_LAST_CHANGE TIMESTAMP (6);
+
+--
 --  Dropped Column ACTIVATION_ID_SHORT in Table PA_ACTIVATION
 --
 ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_ID_SHORT;
@@ -49,6 +55,11 @@ ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_ID_SHORT;
 --  Dropped Column ACTIVATION_OTP in Table PA_ACTIVATION
 --
 ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_OTP;
+
+-- 
+-- Commit Transaction due to SQL Update Query
+--
+COMMIT;
 ```
 
 Migration script for MySQL:
@@ -84,6 +95,11 @@ ALTER TABLE PA_SIGNATURE_AUDIT ADD VERSION INT(2) DEFAULT 2;
 UPDATE PA_ACTIVATION SET ACTIVATION_CODE = ACTIVATION_ID_SHORT || '-' || ACTIVATION_OTP;
 
 --
+-- Added column TIMESTAMP_LAST_CHANGE in Table PA_ACTIVATION
+--
+ALTER TABLE PA_ACTIVATION ADD TIMESTAMP_LAST_CHANGE DATETIME;
+
+--
 --  Dropped Column ACTIVATION_ID_SHORT in Table PA_ACTIVATION
 --
 ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_ID_SHORT;
@@ -92,6 +108,11 @@ ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_ID_SHORT;
 --  Dropped Column ACTIVATION_OTP in Table PA_ACTIVATION
 --
 ALTER TABLE PA_ACTIVATION DROP COLUMN ACTIVATION_OTP;
+
+-- 
+-- Commit Transaction due to SQL Update Query
+--
+COMMIT;
 ```
 
 ## Database Indexes
@@ -214,7 +235,7 @@ The interface changes are described in details in chapter [SOAP Method Compatibi
 
 ### Activation Short ID Change to Activation Code
 
-The setting `generateActivationShortIdIterations` in PowerAuth server `application.properties` configuration has been replaced by `generateActivationCodeIterations`. In case you do not customize this setting, you can safely ignore this change.
+The setting `generateActivationShortIdIterations` in PowerAuth server `application.properties` configuration has been replaced by `generateActivationCodeIterations`. In case you did not customize this setting, you can safely ignore this change.
 
 The `UNABLE_TO_GENERATE_SHORT_ACTIVATION_ID` error code has been changed to `UNABLE_TO_GENERATE_ACTIVATION_CODE`. In case you do not process the PowerAuth server error codes, you can safely ignore this change.
 
