@@ -241,4 +241,4 @@ The `UNABLE_TO_GENERATE_SHORT_ACTIVATION_ID` error code has been changed to `UNA
 
 ### Updated error codes
 
-Due to new functionality the list of [PowerAuth server error codes](./Server-Error-Codes.md) has been updated. If you are not using the error code list, you can ignore this change.
+Due to new functionality the list of [PowerAuth server error codes](./Server-Error-Codes) has been updated. If you are not using the error code list, you can ignore this change.
