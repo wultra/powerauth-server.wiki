@@ -1,3 +1,9 @@
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Offline-Signatures**
+
+**Please use the new developer portal to access documentation.**
+***
+
 Offline signatures are used in case when the mobile device is not connected to the internet. An intermediate web application with connection to the PowerAuth server can generate a QR code which is scanned by the mobile device and an offline signature is generated based on scanned QR code data. The offline signature consists of digits which can be rewritten into the web application which performs online code verification against PowerAuth server.
 
 The following endpoints are available for offline signatures:

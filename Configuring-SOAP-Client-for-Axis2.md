@@ -1,7 +1,8 @@
----
-layout: page
-title: Configuring SOAP Client for Axis2
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Configuring-SOAP-Client-for-Axis2**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This tutorial shows the way internet banking (or other "master front-end application") developers integrate with PowerAuth Server.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: Axis1 Support
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Axis-1-Support-Deprecated**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In case you need to use Axis 1 for connecting to PowerAuth Server SOAP service, you are basically on your own. We do not have ready to use integration libraries and we do not plan to ever implement them. However, we have some observations from customers like you that can help you make the integration quickly.
 

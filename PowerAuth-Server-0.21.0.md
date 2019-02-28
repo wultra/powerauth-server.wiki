@@ -1,7 +1,9 @@
----
-layout: page
-title: Migration from 0.19.0 to 0.21.0
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server//PowerAuth-Server-0.21.0**
+
+**Please use the new developer portal to access documentation.**
+***
+
 
 Following DB changes occurred between version 0.19.0 and 0.21.0:
 - Table `PA_ACTIVATION` - added columns `CTR_DATA` and `VERSION` for support of PowerAuth protocol version 3.0

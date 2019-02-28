@@ -1,7 +1,8 @@
----
-layout: page
-title: Installing Bouncy Castle
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Installing-Bouncy-Castle**
+
+**Please use the new developer portal to access documentation.**
+***
 
 In order to function correctly, PowerAuth software requires Bouncy Castle to be available. While some servers, such as Wildfly, already come with own BC version, other servers, for example Tomcat, requires BC to be installed system-wide. You also need to install BC for testing the server via our command-line utility.
 

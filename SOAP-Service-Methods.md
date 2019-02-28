@@ -1,7 +1,8 @@
----
-layout: page
-title: SOAP Service Methods
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/SOAP-Service-Methods**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This is a reference documentation of the methods published by the PowerAuth Server SOAP service. It reflects the SOAP service methods as they are defined in the [WSDL file](https://github.com/lime-company/powerauth-server/blob/master/powerauth-java-client-spring/src/main/resources/soap/wsdl/service.wsdl).
 

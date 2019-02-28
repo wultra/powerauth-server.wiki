@@ -1,7 +1,8 @@
----
-layout: page
-title: Migration from 0.17.0 to 0.18.0
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/PowerAuth-Server-0.18.0**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This guide contains instructions for migration from PowerAuth Server version 0.17.0 to version 0.18.0.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: Configuring SOAP Client for Spring WS
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Configuring-SOAP-Client-for-Spring**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This tutorial shows the way internet banking (or other similar application) developers integrate with PowerAuth Server using a SOAP service client.
 

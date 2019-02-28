@@ -1,7 +1,8 @@
----
-layout: page
-title: Database Structure
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Database-Structure**
+
+**Please use the new developer portal to access documentation.**
+***
 
 PowerAuth Server uses a very simple database structure that can be recreated in any SQL database (in order to work with PowerAuth Server, the database must be JPA ready). You can download SQL scripts for databases that are currently used in production:
 

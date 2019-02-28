@@ -1,7 +1,8 @@
----
-layout: page
-title: SOAP Client Library Usage
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/SOAP-Client-Library-Usage**
+
+**Please use the new developer portal to access documentation.**
+***
 
 This chapter explains how to use SOAP client.
 

@@ -1,7 +1,8 @@
----
-layout: page
-title: System Requirements
----
+***
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/System-Requirements**
+
+**Please use the new developer portal to access documentation.**
+***
 
 There are two ways to deploy PowerAuth Server:
 
