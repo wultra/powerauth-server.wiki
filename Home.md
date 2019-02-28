@@ -1,6 +1,7 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server,**
-**please use the new developer portal to access documentation.**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server**
+
+**Please use the new developer portal to access documentation.**
 ***
 
 
