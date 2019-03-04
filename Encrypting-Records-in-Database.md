@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Encrypting-Records-in-Database**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Encrypting-Records-in-Database**
 
 **Please use the new developer portal to access documentation.**
 ***

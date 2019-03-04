@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/SOAP-Service-Methods**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/SOAP-Service-Methods**
 
 **Please use the new developer portal to access documentation.**
 ***

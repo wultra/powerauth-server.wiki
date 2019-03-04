@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Server-Error-Codes**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Server-Error-Codes**
 
 **Please use the new developer portal to access documentation.**
 ***

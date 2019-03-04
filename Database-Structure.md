@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/latest/powerauth-server/Database-Structure**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Database-Structure**
 
 **Please use the new developer portal to access documentation.**
 ***
