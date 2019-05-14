@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Configuring-SOAP-Client-for-Spring**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-server/Configuring-SOAP-Client-for-Spring**
 
 **Please use the new developer portal to access documentation.**
 ***

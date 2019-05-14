@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Configuring-SOAP-Client-for-Axis2**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-server/Configuring-SOAP-Client-for-Axis2**
 
 **Please use the new developer portal to access documentation.**
 ***

@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Axis-1-Support-Deprecated**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-server/Axis-1-Support-Deprecated**
 
 **Please use the new developer portal to access documentation.**
 ***

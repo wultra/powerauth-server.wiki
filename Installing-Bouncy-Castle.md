@@ -1,5 +1,5 @@
 ***
-**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/current/powerauth-server/Installing-Bouncy-Castle**
+**PowerAuth Server documentation has been moved to: https://developers.wultra.com/docs/develop/powerauth-server/Installing-Bouncy-Castle**
 
 **Please use the new developer portal to access documentation.**
 ***
